@@ -1,0 +1,793 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,mathtools}
+\usepackage{booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\qbin}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}_q}
+\newcommand{\leandecl}[1]{{\small\texttt{#1}}}
+
+\title[Logarithmic Congruences for a Jacobi-Theta Bilateral Series]{Dyadic and Modulo-4 Logarithmic Congruences for a\\Jacobi-Theta Bilateral Generating Function}
+
+\author{Shubham Milind Phal}
+\author{Gemini (Google DeepMind)}
+
+\subjclass[2020]{Primary 11F27; Secondary 05A15, 11A25, 11P83.}
+\keywords{Formal power series, formal Laurent series, Jacobi theta functions, Jacobi triple product identity, logarithmic derivative congruences, three-colored partitions, Euler transform}
+
+\begin{document}
+
+\begin{abstract}
+Let $\theta_4(x) = \sum_{n \in \Z} (-1)^n x^{n^2}$ denote the fourth Jacobi theta series, and
+consider the formal bilateral equation
+$\theta_4(x) = \sum_{n \in \Z} x^n (2 A(x) - x^n)^{n - 1}$ for an integral formal power series
+$A(x) = \sum_{n \ge 0} a(n) x^n \in \Z[[x]]$. We prove that this equation admits a unique solution
+$A(x) \in \Z[[x]]$, which satisfies $a(0) = 1$, and we resolve in the affirmative both logarithmic
+congruence conjectures posed by Paul D. Hanna in June 2023: for every integer $n \ge 1$, the
+coefficient $L(n) = [x^n / n] \log A(x) = n [x^n] \log A(x)$ is an even integer, and
+$L(n) \equiv 2 \pmod{4}$ holds if and only if $n = k^2$ or $n = 2 k^2$ for some integer $k \ge 1$.
+This simultaneously settles the equivalent pair of conjectures for the companion logarithmic
+sequence defined by $\theta_4(x) = \sum_{n \in \Z} x^n (2 \exp(L(x)) - x^n)^{n - 1}$ with
+$L(0) = 0$. The proof rests on an unconditional modulo-$8$ collapse of the bilateral operator
+$\cB(A) = \sum_{n \in \Z} x^n (2 A(x) - x^n)^{n - 1}$ on $1 + x \Z[[x]]$ to
+$-\theta_4(x) - 2 A(x) J(x^2) + 4 A(x)^2 \psi(x^8)$, where
+$J(q) = \sum_{m \ge 0} (-1)^m (2 m + 1) q^{m(m + 1)/2} = \prod_{k \ge 1} (1 - q^k)^3$ and
+$\psi(q) = \sum_{m \ge 0} q^{m(m + 1)/2}$. Combining this collapse with the Frobenius congruence
+modulo $2$ yields $A(x) \psi(x^2) \equiv 1 \pmod{2}$ and
+$A(x) J(x^2) \equiv 1 + 2 \sum_{k \ge 1} x^{k^2} + 2 \sum_{m \ge 1} x^{2 m(m + 1)} \pmod{4}$, from
+which logarithmic differentiation reduces odd indices to odd squares and even indices $2 m$ to the
+parity of the divisor-sum function $\sigma_1(m)$. We also establish the universal bilateral
+vanishing identity $\sum_{n \in \Z} x^n (B(x) - x^n)^n = 0$ and all five companion series
+identities for $A(x)$, characterize solvability of $\cB(A) = F$ in $1 + x \Z[[x]]$ by
+$F \in 1 + 2 x \Z[[x]]$, determine $a(n) \pmod{4}$ in terms of three-colored partitions $p_3(k)$,
+prove that the Euler-product exponents in $A(x) = \prod_{k \ge 1} (1 - x^k)^{-e_k}$ obey
+$e_k \equiv 2 \pmod{4}$ and $e_{2 k} \equiv 0 \pmod{2}$ for every odd $k \ge 1$, and classify
+modulo-$4$ logarithmic derivatives across all $4$-adic deformations $F = \theta_4 + 4 H$, including
+the third Jacobi theta series $\theta_3(x) = \sum_{n \in \Z} x^{n^2}$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}\label{sec:intro}
+
+\subsection{Problem statement and background}\label{subsec:background}
+
+On June 10, 2023, Paul D. Hanna introduced the integer sequence OEIS A363574~\cite{hanna2023b} as
+the coefficient sequence of the formal power series $A(x) = \sum_{n \ge 0} a(n) x^n$ determined by
+the bilateral implicit functional equation
+\begin{equation}\label{eq:theta4-bilateral}
+\theta_4(x) = \sum_{n \in \Z} x^n \bigl(2 A(x) - x^n\bigr)^{n - 1},
+\end{equation}
+where $\theta_4(x) = \sum_{n \in \Z} (-1)^n x^{n^2} = 1 - 2 x + 2 x^4 - 2 x^9 + \dotsb$ is the
+fourth Jacobi theta function (OEIS A002448~\cite{oeis002448}); compare the earlier unit-target
+counterpart $1 = \sum_{n \in \Z} x^n (2 A_0(x) - x^n)^{n - 1}$ in OEIS A357227~\cite{hanna2022}.
+The sequence $a(n)$ begins
+\[
+1,\; 2,\; 11,\; 70,\; 485,\; 3586,\; 27702,\; 221044,\; 1807751,\; 15073208,\; 127658948,\; \dotsc
+\]
+and grows exponentially; on November 18, 2023, Vaclav Kotesovec~\cite{hanna2023b} recorded the
+empirical singularity-analysis asymptotic $a(n) \sim c\, d^n n^{-3/2}$ with $d \approx 9.79452$ and
+$c \approx 0.55963$. On June 11, 2023, Paul D. Hanna recorded in OEIS A363568~\cite{hanna2023a} the
+normalized logarithmic coefficients
+\begin{equation}\label{eq:log-coeff}
+L(n) = \bigl[x^n / n\bigr] \log A(x) = n \bigl[x^n\bigr] \log A(x) \qquad (n \ge 1),
+\end{equation}
+equivalently characterized by $L(x) = \sum_{n \ge 1} L(n) x^n / n$ with
+$\theta_4(x) = \sum_{n \in \Z} x^n (2 \exp(L(x)) - x^n)^{n - 1}$, whose initial terms are
+\[
+2,\; 18,\; 152,\; 1298,\; 11432,\; 102528,\; 931968,\; 8554698,\; 79116722,\; 736053548,\; \dotsc.
+\]
+Here $\log(1 + U) = \sum_{k \ge 1} (-1)^{k - 1} U^k / k$ and $\exp(L) = \sum_{k \ge 0} L^k / k!$
+denote the standard formal Mercator logarithm and formal exponential in $\Q[[x]]$ (see
+Stanley~\cite[Chapter~5]{stanley1999}).
+
+In both OEIS A363574~\cite{hanna2023b} and OEIS A363568~\cite{hanna2023a}, Paul D. Hanna formulated
+the following two arithmetic conjectures on the logarithmic coefficients $L(n)$:
+\begin{enumerate}
+\item For every integer $n \ge 1$, one has $L(n) \equiv 0 \pmod{2}$.
+\item For every integer $n \ge 1$, one has $L(n) \equiv 2 \pmod{4}$ if and only if $n$ is a
+  positive square or twice a positive square, that is,
+  $n \in \{k^2 : k \ge 1\} \cup \{2 k^2 : k \ge 1\}$ (OEIS A028982~\cite{oeis028982}:
+  $1, 2, 4, 8, 9, 16, 18, 25, 32, 36, \dotsc$).
+\end{enumerate}
+In addition, OEIS A363574~\cite{hanna2023b} records the universal bilateral vanishing identity
+$0 = \sum_{n \in \Z} x^n (B - x^n)^n$ together with five companion bilateral series representations
+linking $A(x)$ and $\theta_4(x)$.
+
+\subsection{Summary of main theorems}\label{subsec:main}
+
+To formulate~\eqref{eq:theta4-bilateral} rigorously without branch case-splits, we work inside the
+field $\Q((x))$ of formal Laurent series over $\Q$, viewing $\Z[[x]]$ as a subring via the
+canonical embedding $\Z[[x]] \hookrightarrow \Q[[x]] \hookrightarrow \Q((x))$. A bilateral family
+$\{f_n(x)\}_{n \in \Z}$ in $\Q((x))$ converges formally to $S(x) \in \Q((x))$ if, for every
+exponent $k \in \Z$, the set $\{n \in \Z : [x^k] f_n(x) \ne 0\}$ is finite and
+$\sum_{n \in \Z} [x^k] f_n(x) = [x^k] S(x)$. For any $A \in \Z[[x]]$ and any $n \in \Z$, the
+difference $2 A(x) - x^n$ is nonzero in $\Q((x))$: at $n = 0$ its constant term $2 a(0) - 1$ is an
+odd integer, for $n < 0$ the term $-x^n$ has strictly negative degree, and for $n > 0$ the exponent
+$n - 1 \ge 0$ is nonnegative (and $2 A(x) - x^n$ is again nonzero because its degree-$0$ and
+degree-$n$ coefficients cannot both vanish). Thus every bilateral summand
+$x^n (2 A(x) - x^n)^{n - 1}$ is defined directly using genuine integer-exponent powers in the field
+$\Q((x))$.
+
+Our main theorem establishes unique integral existence for~\eqref{eq:theta4-bilateral} and resolves
+both conjectures of Paul D. Hanna in the affirmative, together with the equivalent conjectures on
+OEIS A363568.
+
+\begin{theorem}[Hanna conjectures on OEIS A363574 and OEIS A363568]\label{thm:main}
+\leavevmode
+\begin{enumerate}
+\item[\textup{(a)}] There exists a unique integral formal power series
+  $A(x) = \sum_{n \ge 0} a(n) x^n \in \Z[[x]]$ for which~\eqref{eq:theta4-bilateral} holds
+  formally in $\Q((x))$. It satisfies $a(0) = 1$, $a(1) = 2$, $a(2) = 11$, and $a(3) = 70$. For
+  every integer $n \ge 1$, the quantity $L(n) = n [x^n] \log A(x)$ defined in~\eqref{eq:log-coeff}
+  lies in $\Z$, coincides with $[x^n](x A'(x) / A(x))$, and satisfies
+  \begin{equation}\label{eq:even}
+  L(n) \equiv 0 \pmod{2},
+  \end{equation}
+  together with the exact modulo-$4$ equivalence
+  \begin{equation}\label{eq:mod4-iff}
+  L(n) \equiv 2 \pmod{4} \iff \bigl(\exists\, k \ge 1,\; n = k^2\bigr) \;\lor\;
+  \bigl(\exists\, k \ge 1,\; n = 2 k^2\bigr).
+  \end{equation}
+  More precisely, for all integers $r \ge 0$ and $m \ge 1$,
+  \begin{equation}\label{eq:mod4-split}
+  L(2 r + 1) \equiv \begin{cases}
+  2 \pmod{4} & \text{if } 2 r + 1 \text{ is a square,} \\
+  0 \pmod{4} & \text{otherwise,}
+  \end{cases}
+  \qquad L(2 m) \equiv 2 \sigma_1(m) \pmod{4},
+  \end{equation}
+  where $\sigma_1(m) = \sum_{d \mid m} d$ is the sum-of-divisors function, and one has $L(1) = 2$,
+  $L(2) = 18$, and $L(3) = 152$.
+\item[\textup{(b)}] There exists a unique formal power series $L(x) \in \Q[[x]]$ with $L(0) = 0$
+  such that $\theta_4(x) = \sum_{n \in \Z} x^n (2 \exp(L(x)) - x^n)^{n - 1}$ holds formally in
+  $\Q((x))$, namely $L(x) = \log A(x)$, and for every $n \ge 1$ the coefficient $n [x^n] L(x)$ is
+  an integer obeying~\eqref{eq:even} and~\eqref{eq:mod4-iff}.
+\end{enumerate}
+\end{theorem}
+
+The mechanism behind Theorem~\ref{thm:main} is an exact modulo-$8$ evaluation of the bilateral
+operator
+\begin{equation}\label{eq:op-B}
+\cB(A)(x) = \sum_{n \in \Z} x^n \bigl(2 A(x) - x^n\bigr)^{n - 1}
+\end{equation}
+across all of $1 + x \Z[[x]]$, expressed in terms of Jacobi's triangular cube series and Gauss's
+triangular-number series (Jacobi~\cite{jacobi1829}, Hirschhorn~\cite[Chapter~1]{hirschhorn2017},
+Gasper and Rahman~\cite[Section~1.6]{gasper2004}),
+\begin{equation}\label{eq:J-psi}
+J(q) = \sum_{m = 0}^{\infty} (-1)^m (2 m + 1) q^{m(m + 1)/2} = \prod_{k = 1}^{\infty} (1 - q^k)^3,
+\qquad \psi(q) = \sum_{m = 0}^{\infty} q^{m(m + 1)/2}.
+\end{equation}
+
+\begin{theorem}[Modulo-8 bilateral collapse, solvability, and master congruences]\label{thm:mod8}
+\leavevmode
+\begin{enumerate}
+\item[\textup{(a)}] For every $A(x) \in 1 + x \Z[[x]]$, the bilateral series $\cB(A)(x)$
+  in~\eqref{eq:op-B} converges formally to an element of $1 + 2 x \Z[[x]]$ satisfying the
+  coefficient-wise congruence
+  \begin{equation}\label{eq:mod8}
+  \cB(A)(x) \equiv -\theta_4(x) - 2 A(x) J(x^2) + 4 A(x)^2 \psi(x^8) \pmod{8}.
+  \end{equation}
+\item[\textup{(b)}] For any $F(x) \in \Z[[x]]$, there exists $A(x) \in 1 + x \Z[[x]]$ with
+  $\cB(A) = F$ if and only if $F(x) \in 1 + 2 x \Z[[x]]$; whenever this condition holds, $A(x)$ is
+  the unique solution of $\cB(A) = F$ in all of $\Z[[x]]$.
+\item[\textup{(c)}] For the unique solution $A(x)$ of $\cB(A) = \theta_4$, one has the
+  coefficient-wise master congruences
+  \begin{align}
+  A(x) \psi(x^2) &\equiv 1 \pmod{2}, \label{eq:master-mod2} \\
+  A(x) J(x^2) &\equiv R(x) = 1 + 2 \sum_{k = 1}^{\infty} x^{k^2}
+  + 2 \sum_{m = 1}^{\infty} x^{2 m(m + 1)} \pmod{4}. \label{eq:master-mod4}
+  \end{align}
+\end{enumerate}
+\end{theorem}
+
+To keep the argument and formalization self-contained, we prove from first principles the finite
+$q$-binomial form of Jacobi's triple product identity (following Andrews~\cite{andrews1965},
+Lewis~\cite{lewis1984}, and Hirschhorn~\cite{hirschhorn2017}) and deduce all three infinite-product
+identities complementary to~\eqref{eq:J-psi}:
+\begin{equation}\label{eq:jtp-products}
+J(q) = \prod_{k = 1}^{\infty} (1 - q^k)^3, \quad
+\psi(q) \prod_{k = 1}^{\infty} (1 - q^k) = \prod_{k = 1}^{\infty} (1 - q^{2 k})^2, \quad
+\theta_4(q) = \prod_{k = 1}^{\infty} (1 - q^{2 k})(1 - q^{2 k - 1})^2.
+\end{equation}
+We also establish the universal vanishing identity and all five companion formulas stated in
+OEIS A363574~\cite{hanna2023b}.
+
+\begin{theorem}[Universal bilateral vanishing and companion identities]\label{thm:companion}
+For every formal power series $B(x) \in \Q[[x]]$, the bilateral series
+$\sum_{n \in \Z} x^n (B(x) - x^n)^n$ converges formally to $0$ in $\Q((x))$. Consequently, the
+solution $A(x)$ of~\eqref{eq:theta4-bilateral} satisfies all five companion formal identities in
+$\Q((x))$:
+\begin{gather}
+\theta_4(x) = \sum_{n \in \Z} \frac{(-1)^{n + 1} x^{n^2}}{(1 - 2 A(x) x^n)^{n + 1}},
+\qquad 2 A(x) \theta_4(x) = \sum_{n \in \Z} x^{2 n} \bigl(2 A(x) - x^n\bigr)^{n - 1},
+\label{eq:comp-12} \\
+2 A(x) \theta_4(x) = \sum_{n \in \Z}
+\frac{(-1)^{n + 1} x^{n(n - 1)}}{(1 - 2 A(x) x^n)^{n + 1}}, \label{eq:comp-3} \\
+0 = \sum_{n \in \Z} x^n \bigl(2 A(x) - x^n\bigr)^n, \qquad
+0 = \sum_{n \in \Z} \frac{(-1)^{n + 1} x^{n(n - 1)}}{(1 - 2 A(x) x^n)^n}. \label{eq:comp-45}
+\end{gather}
+\end{theorem}
+
+Finally, we derive three structural consequences of Theorem~\ref{thm:mod8} beyond the original
+conjectures: the modulo-$4$ determination of the coefficients $a(n)$, the dyadic and modulo-$4$
+laws of the Euler transform of $A(x)$, and the classification of $4$-adic deformations
+$F = \theta_4 + 4 H$. Let $p_3(k) = [q^k] \prod_{j \ge 1} (1 - q^j)^{-3} = [q^k] J(q)^{-1}$ denote
+the number of three-colored partitions of $k$ (OEIS A000716~\cite{oeis000716}:
+$1, 3, 9, 22, 51, 108, 221, 429, 810, 1479, \dotsc$).
+
+\begin{theorem}[Partition congruences, Euler-product exponents, and 4-adic deformations]\label{thm:ext}
+\leavevmode
+\begin{enumerate}
+\item[\textup{(a)}] For every integer $k \ge 0$, the coefficients of $A(x)$ satisfy
+  \begin{align}
+  a(2 k) &\equiv p_3(k) + 2 \sum_{\substack{s \ge 1 \\ 2 s^2 \le k}} p_3(k - 2 s^2)
+  + 2 \sum_{\substack{m \ge 1 \\ m(m + 1) \le k}} p_3\bigl(k - m(m + 1)\bigr) \pmod{4},
+  \label{eq:a-even} \\
+  a(2 k + 1) &\equiv 2 \sum_{\substack{r \ge 0 \\ 2 r(r + 1) \le k}}
+  p_3\bigl(k - 2 r(r + 1)\bigr) \pmod{4}. \label{eq:a-odd}
+  \end{align}
+  In particular, $a(2 k) \equiv p_3(k) \pmod{2}$ and $2 \mid a(2 k + 1)$ for every $k \ge 0$.
+\item[\textup{(b)}] There exists a unique sequence of integers $\{e_k\}_{k \ge 0}$ with $e_0 = 0$
+  such that $A(x) = \prod_{k \ge 1} (1 - x^k)^{-e_k}$ in $\Z[[x]]$. It satisfies
+  $L(n) = \sum_{d \mid n} d e_d$ for all $n \ge 1$, together with
+  \begin{equation}\label{eq:euler-cong}
+  e_k \equiv 2 \pmod{4} \quad\text{and}\quad e_{2 k} \equiv 0 \pmod{2}
+  \qquad \text{for every odd } k \ge 1.
+  \end{equation}
+  Both congruences in~\eqref{eq:euler-cong} are sharp in general:
+  $e_{10} = 73604210 \equiv 2 \pmod{4}$ rules out strengthening $e_{2 k} \equiv 0 \pmod{2}$ to
+  modulo $4$, while $e_8 = 1069175 \equiv 3 \pmod{4}$ shows that the oddness hypothesis on $k$
+  cannot be dropped.
+\item[\textup{(c)}] For every $H(x) = \sum_{n \ge 1} h_n x^n \in x \Z[[x]]$, the unique solution
+  $B(x) \in \Z[[x]]$ of $\cB(B) = \theta_4 + 4 H$ satisfies
+  $B(x) J(x^2) \equiv R(x) + 2 H(x) \pmod{4}$ and
+  \begin{equation}\label{eq:deform}
+  L_B(n) \equiv L(n) + 2 n h_n \pmod{4} \qquad (n \ge 1),
+  \end{equation}
+  where $L_B(n) = [x^n](x B'(x) / B(x))$. Thus $L_B(n) \equiv 0 \pmod{2}$ for all $n \ge 1$ and
+  $L_B(2 m) \equiv L(2 m) \pmod{4}$ for all $m \ge 1$, while $L_B(n) \equiv L(n) \pmod{4}$ holds
+  for all $n \ge 1$ if and only if $2 \mid h_{2 r + 1}$ for every $r \ge 0$ (in particular,
+  whenever $F \in \theta_4 + 8 x \Z[[x]]$). Specializing to the third Jacobi theta series
+  $\theta_3(x) = \sum_{n \in \Z} x^{n^2} = \theta_4(x) + 4 \sum_{r \ge 0} x^{(2 r + 1)^2}$, the
+  unique solution $A_3(x) \in \Z[[x]]$ of $\cB(A_3) = \theta_3$ has
+  $L_3(n) = n [x^n] \log A_3(x) \in 2 \Z$ for all $n \ge 1$, and
+  \begin{equation}\label{eq:theta3-iff}
+  L_3(n) \equiv 2 \pmod{4} \iff \bigl(\exists\, r \ge 1,\; n = 2 r^2\bigr) \;\lor\;
+  \bigl(\exists\, r \ge 1,\; n = 4 r^2\bigr).
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+Table~\ref{tab:initial} illustrates Theorems~\ref{thm:main} and~\ref{thm:ext} across the initial
+indices $0 \le n \le 10$, displaying $a(n)$, $L(n)$, the Euler-product exponents $e_n$, and the
+$\theta_3$-analogue coefficients $a_3(n)$ and $L_3(n)$ together with their residues modulo $4$.
+
+\begin{table}[ht]
+\centering
+\caption{Exact values and modulo-$4$ residues of $a(n)$ (OEIS A363574), $L(n)$ (OEIS A363568), the
+Euler-product exponent $e_n$, and the $\theta_3$-analogue $a_3(n)$ and $L_3(n)$ for
+$0 \le n \le 10$ (with convention $L(0) = L_3(0) = e_0 = 0$). Here $L(n) \equiv 2 \pmod{4}$ occurs
+on $\{1, 2, 4, 8, 9\} = \mathrm{A028982} \cap [1, 10]$, whereas $L_3(n) \equiv 2 \pmod{4}$ drops
+the odd squares $1$ and $9$ and retains $\{2, 4, 8\}$.}\label{tab:initial}
+{\small
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+$n$ & $a(n)$ & $a(n) \bmod 4$ & $L(n)$ & $L(n) \bmod 4$ & $e_n$ & $e_n \bmod 4$ & $a_3(n)$ & $L_3(n) \bmod 4$ \\
+\midrule
+$0$  & $1$         & $1$ & $0$         & $0$ & $0$        & $0$ & $1$      & $0$ \\
+$1$  & $2$         & $2$ & $2$         & $2$ & $2$        & $2$ & $0$      & $0$ \\
+$2$  & $11$        & $3$ & $18$        & $2$ & $8$        & $0$ & $3$      & $2$ \\
+$3$  & $70$        & $2$ & $152$       & $0$ & $50$       & $2$ & $8$      & $0$ \\
+$4$  & $485$       & $1$ & $1298$      & $2$ & $320$      & $0$ & $45$     & $2$ \\
+$5$  & $3586$      & $2$ & $11432$     & $0$ & $2286$     & $2$ & $216$    & $0$ \\
+$6$  & $27702$     & $2$ & $102528$    & $0$ & $17060$    & $0$ & $1110$   & $0$ \\
+$7$  & $221044$    & $0$ & $931968$    & $0$ & $133138$   & $2$ & $5920$   & $0$ \\
+$8$  & $1807751$   & $3$ & $8554698$   & $2$ & $1069175$  & $3$ & $31935$  & $2$ \\
+$9$  & $15073208$  & $0$ & $79116722$  & $2$ & $8790730$  & $2$ & $176648$ & $0$ \\
+$10$ & $127658948$ & $0$ & $736053548$ & $0$ & $73604210$ & $2$ & $987876$ & $0$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Formal Bilateral Series and Companion Identities}\label{sec:bilateral}
+
+\subsection{Power-series decomposition of the bilateral summands}\label{subsec:decomp}
+
+Let $B(x) \in \Q[[x]]$ be any formal power series. For integers $m \ge 1$ and $e \ge 1$, factoring
+$-x^{-m}$ out of $B(x) - x^{-m}$ in $\Q((x))$ gives $B(x) - x^{-m} = -x^{-m}(1 - x^m B(x))$. Since
+$1 - x^m B(x) \in 1 + x^m \Q[[x]]$ is a unit of $\Q[[x]]$, taking $(-e)$-th powers in $\Q((x))$
+yields the exact rewrite
+\begin{equation}\label{eq:neg-rewrite}
+x^{-m}\bigl(B(x) - x^{-m}\bigr)^{-e}
+= (-1)^e x^{m e - m} \bigl(1 - x^m B(x)\bigr)^{-e} \in x^{m(e - 1)} \Q[[x]].
+\end{equation}
+Applying~\eqref{eq:neg-rewrite} with $e = m + 1$ to the negative-index summands $n = -m \le -1$ of
+$t_n(B) = x^n (B(x) - x^n)^{n - 1}$, whenever $B(0) \ne 1$, we decompose the bilateral family into
+three power-series regimes:
+\begin{equation}\label{eq:three-branches}
+\begin{aligned}
+t_0(B) &= (B - 1)^{-1}, \qquad t_n(B) = x^n (B - x^n)^{n - 1} \;\; (n \ge 1), \\
+t_{-m}(B) &= (-1)^{m + 1} x^{m^2} \bigl(1 - x^m B\bigr)^{-(m + 1)} \;\; (m \ge 1).
+\end{aligned}
+\end{equation}
+Every summand $t_n(B)$ lies in $\Q[[x]]$, so $[x^k] t_n(B) = 0$ for all $k < 0$ and all
+$n \in \Z$. For any degree $d \ge 0$, one has $[x^d] t_n(B) = 0$ for all $n > d$ (since $x^n$
+divides $t_n(B)$) and $[x^d] t_{-m}(B) = 0$ for all $m > d$ (indeed for all $m > \sqrt{d}$, since
+$x^{m^2}$ divides $t_{-m}(B)$). Consequently $\{t_n(B)\}_{n \in \Z}$ converges formally in
+$\Q((x))$ to a power series $S(x) \in \Q[[x]]$ whose constant term is $S(0) = (B(0) - 1)^{-1}$.
+
+Specializing to $B(x) = 2 A(x)$ with $A(x) \in \Z[[x]]$, one always has $2 a(0) \ne 1$ in $\Q$. If
+$\cB(A) = F$ for some $F \in \Z[[x]]$ with $F(0) = 1$, equating constant terms gives
+$(2 a(0) - 1)^{-1} = 1$, forcing $a(0) = 1$. Once $a(0) = 1$, both $2 A(x) - 1$ and
+$1 - 2 x^m A(x)$ ($m \ge 1$) lie in $1 + 2 x \Z[[x]] \subseteq \Z[[x]]^{\times}$, so every summand
+$t_n(2 A)$ in~\eqref{eq:three-branches} lies in $\Z[[x]]$ and $\cB(A)(x) \in \Z[[x]]$.
+
+\subsection{Proof of Theorem~\ref{thm:companion}}\label{subsec:proof-companion}
+
+Let $B(x) \in \Q[[x]]$ be arbitrary and set $f_n(x) = x^n (B(x) - x^n)^n$ for $n \in \Z$. For
+$n \ge 0$, $f_n(x) \in x^n \Q[[x]]$; for $n = -m$ with $m \ge 1$, applying~\eqref{eq:neg-rewrite}
+with $e = m \ge 1$ yields
+$f_{-m}(x) = (-1)^m x^{m^2 - m} (1 - x^m B(x))^{-m} \in x^{m(m - 1)} \Q[[x]]$. Thus
+$[x^k] f_n(x) = 0$ for all $k < 0$, and for every $k \ge 0$ the support of $n \mapsto [x^k] f_n(x)$
+is contained in $[-(k + 1), k]$, since $m \ge k + 2$ implies $m(m - 1) > k$.
+
+Fix $k \ge 0$. Expanding the nonnegative terms by the binomial theorem and reindexing via the
+bijection $(n, j) \mapsto (m, j) = (n - j + 1, j)$ from $\{(n, j) : 0 \le j \le n\}$ onto
+$\{(m, j) : m \ge 1,\; j \ge 0\}$ (with inverse $n = m + j - 1$, under which
+$n + n(n - j) = n(n - j + 1) = (m + j - 1) m = m^2 - m + m j$ and $m + j - 1 > k$ forces
+$m^2 - m + m j = m(m + j - 1) > k$) gives
+\[
+\sum_{n = 0}^{k} [x^k] f_n(x)
+= \sum_{m = 1}^{k + 1} \sum_{j = 0}^{k} (-1)^{m - 1} \binom{m + j - 1}{j}
+[x^k]\bigl(x^{m^2 - m + m j} B(x)^j\bigr).
+\]
+Meanwhile, for every $m \ge 1$ and every $U \in x \Q[[x]]$, induction on $m$ using the hockey-stick
+identity $\sum_{j_1 = 0}^{j} \binom{r + j_1}{j_1} = \binom{r + 1 + j}{j}$ gives the negative
+binomial expansion $(1 - U)^{-m} = \sum_{j \ge 0} \binom{m + j - 1}{j} U^j$. Setting $U = x^m B(x)$
+yields
+\[
+\sum_{m = 1}^{k + 1} [x^k] f_{-m}(x)
+= \sum_{m = 1}^{k + 1} \sum_{j = 0}^{k} (-1)^m \binom{m + j - 1}{j}
+[x^k]\bigl(x^{m^2 - m + m j} B(x)^j\bigr).
+\]
+Since $(-1)^{m - 1} + (-1)^m = 0$ for every $m \ge 1$, the two finite sums cancel term by term,
+establishing $\sum_{n \in \Z} x^n (B(x) - x^n)^n = 0$.
+
+Now let $A(x) \in \Z[[x]]$ satisfy~\eqref{eq:theta4-bilateral}, so $a(0) = 1$ and every summand
+$t_n(2 A) = x^n (2 A - x^n)^{n - 1}$ is supported on nonnegative exponents. Specializing the
+vanishing identity to $B = 2 A$ immediately gives the first identity in~\eqref{eq:comp-45}. Since
+formal convergence on series supported in $\Q[[x]]$ is preserved by multiplication by
+$2 A(x) \in \Q[[x]]$ (by Cauchy convolution of finite supports) and by termwise subtraction, the
+algebraic decomposition
+\[
+x^{2 n}(2 A - x^n)^{n - 1} = 2 A \cdot x^n (2 A - x^n)^{n - 1} - x^n (2 A - x^n)^n
+\]
+gives the second identity in~\eqref{eq:comp-12}. Finally, substituting $n \mapsto -n$ and applying
+the factorization $2 A - x^{-n} = -x^{-n}(1 - 2 A x^n)$ converts~\eqref{eq:theta4-bilateral} into
+the first identity in~\eqref{eq:comp-12}, converts the second identity in~\eqref{eq:comp-12}
+into~\eqref{eq:comp-3}, and converts the negated first identity in~\eqref{eq:comp-45} into the
+second identity in~\eqref{eq:comp-45} because $-(-1)^n = (-1)^{n + 1}$ and $-0 = 0$. This proves
+Theorem~\ref{thm:companion}. \qed
+
+\section{Modulo-8 Bilateral Collapse and Master Congruences}\label{sec:mod8}
+
+\subsection{Proof of Theorem~\ref{thm:mod8}}\label{subsec:proof-mod8}
+
+We write $P(x) \equiv Q(x) \pmod{M}$ for $P, Q \in \Z[[x]]$ when
+$[x^d] P \equiv [x^d] Q \pmod{M}$ for every $d \ge 0$. For any $V \in x \Z[[x]]$, the element
+$U = (1 - 2 V)^{-1}$ belongs to $\Z[[x]]$ and satisfies
+\[
+U - (1 + 2 V + 4 V^2) = U\bigl(1 - (1 - 2 V)(1 + 2 V + 4 V^2)\bigr) = 8 V^3 U \equiv 0 \pmod{8}.
+\]
+By induction on $m \ge 0$, using $\binom{m + 2}{2} = \binom{m + 1}{2} + (m + 1)$, it follows that
+\begin{equation}\label{eq:inv-mod8}
+(1 - 2 V)^{-m} \equiv (1 + 2 V + 4 V^2)^m \equiv 1 + 2 m V + 4 \binom{m + 1}{2} V^2 \pmod{8}.
+\end{equation}
+
+Let $A(x) \in 1 + x \Z[[x]]$ and decompose $\cB(A)$ as in~\eqref{eq:three-branches}:
+\begin{itemize}
+\item \emph{Zero branch ($n = 0$).} Setting $V = 1 - A \in x \Z[[x]]$ in~\eqref{eq:inv-mod8} with
+  $m = 1$ gives $2 A - 1 = 1 - 2 V$ and hence
+  \[
+  (2 A - 1)^{-1} \equiv 1 + 2(1 - A) + 4(1 - A)^2 = 7 - 10 A + 4 A^2
+  \equiv -1 - 2 A + 4 A^2 \pmod{8}.
+  \]
+\item \emph{Positive branch ($n = k + 1 \ge 1$).} In the binomial expansion of
+  $x^{k + 1}(2 A - x^{k + 1})^k$, every term with $j \ge 3$ factors of $2 A$ is divisible by
+  $2^3 = 8$. Retaining $j \in \{0, 1, 2\}$ yields
+  \[
+  x^{k + 1}(2 A - x^{k + 1})^k \equiv (-1)^k x^{(k + 1)^2}
+  + 2 k (-1)^{k - 1} A x^{k(k + 1)} + 4 \binom{k}{2} (-1)^{k - 2} A^2 x^{(k - 1)(k + 1)} \pmod{8},
+  \]
+  with the second term absent for $k = 0$ and the third term absent for $k \in \{0, 1\}$.
+\item \emph{Negative branch ($n = -m \le -1$).} Applying~\eqref{eq:inv-mod8} with
+  $V = x^m A \in x \Z[[x]]$ and exponent $m + 1$ gives
+  \[
+  t_{-m}(2 A) \equiv (-1)^{m + 1} x^{m^2} + 2(m + 1)(-1)^{m + 1} A x^{m(m + 1)}
+  + 4 \binom{m + 2}{2} (-1)^{m + 1} A^2 x^{m(m + 2)} \pmod{8}.
+  \]
+\end{itemize}
+
+Summing the three branches and shifting the positive-branch summation indices to $m = k + 1$,
+$m = k$, and $m = k - 1$ respectively (so that all exponents align pairwise, using
+$(-1)^{m - 1} = (-1)^{m + 1} = -(-1)^m$ for $m \ge 1$), the three coefficient layers simplify
+simultaneously:
+\begin{enumerate}
+\item \emph{Zeroth layer in $A$:}
+  $-1 + \sum_{m \ge 1} 2 (-1)^{m + 1} x^{m^2} = -1 - 2 \sum_{m \ge 1} (-1)^m x^{m^2} = -\theta_4(x)$.
+\item \emph{Linear layer in $A$:}
+  $-2 A + 2 A \sum_{m \ge 1} (-1)^{m + 1} (2 m + 1) x^{m(m + 1)}
+  = -2 A(x) \sum_{m \ge 0} (-1)^m (2 m + 1) x^{m(m + 1)} = -2 A(x) J(x^2)$.
+\item \emph{Quadratic layer in $A$:} using the consecutive triangular-number identity
+  $\binom{m + 1}{2} + \binom{m + 2}{2} = (m + 1)^2$, the coefficient of $A^2 x^{m(m + 2)}$ for
+  $m \ge 1$ is $4 (-1)^{m + 1} (m + 1)^2$, which is congruent to $0 \pmod{8}$ when $m$ is odd and
+  to $4 \pmod{8}$ when $m = 2 r$ is even (since
+  $4(2 r + 1)^2 = 4 + 16 r(r + 1) \equiv 4 \pmod{8}$). As
+  $(2 r)(2 r + 2) = 4 r(r + 1) = 8 \cdot r(r + 1)/2$, adding the $n = 0$ term $4 A^2$ ($r = 0$)
+  gives $4 A(x)^2 \sum_{r \ge 0} x^{4 r(r + 1)} = 4 A(x)^2 \psi(x^8)$.
+\end{enumerate}
+This proves~\eqref{eq:mod8} and automatically shows that $\cB(A) \in 1 + 2 x \Z[[x]]$ whenever
+$A \in 1 + x \Z[[x]]$, since $-\theta_4 \in -1 + 2 x \Z[[x]]$ and $[x^0]\cB(A) = 1$.
+
+For part~(b), fix $F \in 1 + 2 x \Z[[x]]$. Any two series $A, \widetilde{A} \in 1 + x \Z[[x]]$
+whose coefficients agree in all degrees $i < d$ (for a given $d \ge 1$) have identical degree-$d$
+contributions from every nonzero index $n \ne 0$ in~\eqref{eq:three-branches}, because $x^{k + 1}$
+shifts degrees by at least $1$ for $n = k + 1 \ge 1$ and $x^{m^2}$ shifts degrees by at least $1$
+for $n = -m \le -1$. In the $n = 0$ term $(2 A - 1)^{-1}$, the recursive inversion formula shifts
+the single top coefficient $[x^d] A$ with multiplier $-2$:
+\[
+[x^d] \cB(\widetilde{A}) = [x^d] \cB(A) - 2\bigl([x^d] \widetilde{A} - [x^d] A\bigr).
+\]
+Constructing $a(0) = 1$ and, recursively for $d \ge 1$, setting
+$A_{< d}(x) = \sum_{i = 0}^{d - 1} a(i) x^i \in 1 + x \Z[[x]]$, both $[x^d] \cB(A_{< d})$ (by
+part~(a)) and $[x^d] F$ are even, so $a(d) = ([x^d] \cB(A_{< d}) - [x^d] F) / 2$ is the unique
+integer achieving $[x^d] \cB(A) = [x^d] F$. Since $F(0) = 1$ already forces any solution in
+$\Z[[x]]$ to satisfy $a(0) = 1$, this gives unique existence across all of $\Z[[x]]$.
+
+For part~(c) and the more general $4$-adic family $\cB(B) = \theta_4 + 4 H$ with $H \in x \Z[[x]]$,
+substituting $\cB(B) = \theta_4 + 4 H$ into~\eqref{eq:mod8} gives
+$2 B(x) J(x^2) \equiv -2 \theta_4(x) - 4 H(x) + 4 B(x)^2 \psi(x^8) \pmod{8}$. Dividing by $2$ in
+$\Z$ and replacing $-2 H$ by $+2 H$ modulo $4$ yields
+\begin{equation}\label{eq:master-deform}
+B(x) J(x^2) \equiv -\theta_4(x) + 2 H(x) + 2 B(x)^2 \psi(x^8) \pmod{4}.
+\end{equation}
+Reducing~\eqref{eq:master-deform} modulo $2$ and noting that $J(x^2) \equiv \psi(x^2) \pmod{2}$ (as
+$(-1)^m (2 m + 1) \equiv 1 \pmod{2}$ for every $m \ge 0$) and $-\theta_4(x) \equiv 1 \pmod{2}$
+immediately yields $B(x) \psi(x^2) \equiv 1 \pmod{2}$, proving~\eqref{eq:master-mod2}. Next, the
+Frobenius congruence $P(x)^2 \equiv P(x^2) \pmod{2}$ on $\Z[[x]]$ implies both
+$\psi(x^4) \equiv \psi(x^2)^2 \pmod{2}$ and $\psi(x^8) \equiv \psi(x^4)^2 \pmod{2}$, whence
+\[
+B(x)^2 \psi(x^8) \equiv B(x)^2 \psi(x^4)^2 \equiv \bigl(B(x) \psi(x^2)\bigr)^2 \psi(x^4)
+\equiv \psi(x^4) \pmod{2}.
+\]
+Multiplying by $2$ gives $2 B(x)^2 \psi(x^8) \equiv 2 \psi(x^4) \pmod{4}$. Finally, because
+$2(1 + (-1)^k) \equiv 0 \pmod{4}$ for every integer $k \ge 1$, one has
+\[
+-\theta_4(x) + 2 \psi(x^4) = -1 - 2 \sum_{k \ge 1} (-1)^k x^{k^2} + 2
++ 2 \sum_{m \ge 1} x^{2 m(m + 1)} \equiv R(x) \pmod{4}.
+\]
+Inserting these two congruences into~\eqref{eq:master-deform} gives
+$B(x) J(x^2) \equiv R(x) + 2 H(x) \pmod{4}$; setting $H = 0$
+establishes~\eqref{eq:master-mod4}. \qed
+
+\section{Finite \texorpdfstring{$q$}{q}-Binomial Proof of the Jacobi and Gauss Product Identities}\label{sec:jtp}
+
+Define the Gaussian $q$-binomial polynomials $\qbin{m}{k} \in \Z[q]$ by the Pascal recurrence
+$\qbin{m}{0} = 1$, $\qbin{0}{k + 1} = 0$, and
+$\qbin{m + 1}{k + 1} = \qbin{m}{k + 1} + q^{m - k} \qbin{m}{k}$, and set
+$(q; q)_n = \prod_{j = 1}^n (1 - q^j)$. Induction on $m$ yields
+$(q; q)_k (q; q)_{m - k} \qbin{m}{k} = (q; q)_m$ for $0 \le k \le m$, the symmetry
+$\qbin{m}{m - k} = \qbin{m}{k}$, and the exact stabilization identity (for $0 \le r \le N$)
+\[
+(q; q)_N \qbin{2 N}{N + r}
+= \Biggl(\prod_{i = N - r + 1}^{N} (1 - q^i)\Biggr)
+\Biggl(\prod_{i = N + r + 1}^{2 N} (1 - q^i)\Biggr) \equiv 1 \pmod{q^{N - r + 1}},
+\]
+along with Cauchy's finite $q$-binomial theorem
+$\prod_{j = 0}^{m - 1} (1 + q^j Z) = \sum_{k = 0}^m q^{k(k - 1)/2} \qbin{m}{k} Z^k$ in
+$(\Z[q])[Z]$ (see Gasper and Rahman~\cite{gasper2004}, Andrews~\cite{andrews1965}, and
+Lewis~\cite{lewis1984}).
+
+For every $N \ge 0$, applying the injective endomorphism $Z \mapsto q^N Z$ of $(\Z[q])[Z]$ and
+comparing with Cauchy's theorem for $m = 2 N$ evaluated at $-Z$ establishes the finite Jacobi
+triple product identity
+\begin{equation}\label{eq:finite-jtp}
+\Biggl(\prod_{b = 1}^{N} (q^b - Z)\Biggr)\Biggl(\prod_{a = 0}^{N - 1} (1 - q^a Z)\Biggr)
+= \sum_{k = 0}^{2 N} (-1)^k q^{e(N, k)} \qbin{2 N}{k} Z^k,
+\end{equation}
+where $e(N, k) = (k - N)(k - N - 1)/2$ for $k \ge N$ and $e(N, k) = (N - k)(N - k + 1)/2$ for
+$k < N$, since $e(N, k) + N k = N(N + 1)/2 + k(k - 1)/2$ for all $0 \le k \le 2 N$. All three
+product identities in~\eqref{eq:jtp-products} follow from~\eqref{eq:finite-jtp} by algebraic
+specialization:
+\begin{enumerate}
+\item \emph{Jacobi's cube identity.} For $N \ge 1$, the $a = 0$ factor on the left
+  of~\eqref{eq:finite-jtp} is $1 - Z$. Differentiating~\eqref{eq:finite-jtp} formally with respect
+  to $Z$, evaluating at $Z = 1$, and multiplying by $(-1)^{N + 1} (1 - q^N) (q; q)_N$ yields
+  \[
+  (q; q)_N^3 = (-1)^{N + 1} (1 - q^N) \sum_{k = 1}^{2 N} k (-1)^k q^{e(N, k)}
+  \biggl((q; q)_N \qbin{2 N}{k}\biggr).
+  \]
+  For any $d < N$, the factor $1 - q^N$ leaves $[q^d]$ unchanged. Partitioning $\{1, \dotsc, 2 N\}$
+  into the pairs $\{N - m, N + 1 + m\}$ for $0 \le m \le N - 1$, both indices share the same
+  triangular exponent $e(N, N - m) = e(N, N + 1 + m) = m(m + 1)/2$; whenever
+  $m(m + 1)/2 \le d < N$, the inequality $m \le m(m + 1)/2$ gives
+  $d - m(m + 1)/2 \le N - m - 1 \le N - (m + 1)$, so the stabilization lemma replaces
+  $(q; q)_N \qbin{2 N}{k}$ by $1$ at degree $d - m(m + 1)/2$. The paired coefficient is
+  $(-1)^{N + 1}((N - m)(-1)^{N - m} + (N + 1 + m)(-1)^{N + 1 + m}) = (-1)^m (2 m + 1)$, giving
+  $[q^d](q; q)_N^3 = [q^d] J(q)$ for all $d < N$.
+\item \emph{Gauss's $\psi$ identity.} Evaluating~\eqref{eq:finite-jtp} at $M = N + 1$ and $Z = -1$
+  gives $2(1 + q^M) \prod_{k = 1}^N (1 + q^k)^2 = \sum_{k = 0}^{2 M} q^{e(M, k)} \qbin{2 M}{k}$.
+  Multiplying by $(q; q)_N (q; q)_M$, applying stabilization to the pairs $\{M - m, M + 1 + m\}$ at
+  every degree $j < M = N + 1$ (since $e(M, 0) = M(M + 1)/2 \ge M$), and cancelling the factor $2$
+  in $\Z$ yields $[q^d]((q; q)_N \psi(q)) = [q^d] \prod_{k = 1}^N (1 - q^{2 k})^2$ for all
+  $d \le N$.
+\item \emph{Jacobi's $\theta_4$ identity.} Applying $q \mapsto q^2$ to~\eqref{eq:finite-jtp},
+  evaluating at $Z = q$, cancelling $(-1)^N q^N$ (using $2 e(N, k) + k = N + |k - N|^2$),
+  multiplying by $\prod_{k = 1}^N (1 - q^{2 k})$, and using $(d - r^2)/2 \le N - r$ for $d < 2 N$
+  and even $d - r^2 \ge 0$ (since $2 r \le r^2 + 1$) gives
+  $[q^d] \prod_{k = 1}^N (1 - q^{2 k})(1 - q^{2 k - 1})^2 = [q^d] \theta_4(q)$ for all $d < 2 N$.
+\end{enumerate}
+
+\section{Logarithmic Derivatives and Proof of Theorem~\ref{thm:main}}\label{sec:proof-main}
+
+For any $P \in 1 + x \Z[[x]]$, define the logarithmic derivative operator
+$\cD(P) = x P'(x) P(x)^{-1} \in x \Z[[x]]$. By the Leibniz rule, $\cD(P Q) = \cD(P) + \cD(Q)$, and
+congruence preservation of formal differentiation and inversion ensures
+$\cD(P) \equiv \cD(Q) \pmod{M}$ whenever $P \equiv Q \pmod{M}$. Furthermore,
+$\cD(1 - x^k) = -k x^k (1 - x^k)^{-1} = -\sum_{j \ge 1} k x^{j k}$ for every $k \ge 1$.
+
+Let $H \in x \Z[[x]]$ and let $B \in 1 + x \Z[[x]]$ satisfy $\cB(B) = \theta_4 + 4 H$. Applying
+$\cD$ to the modulo-$4$ congruence $B(x) J(x^2) \equiv R(x) + 2 H(x) \pmod{4}$ gives
+$\cD(B) + \cD(J(x^2)) \equiv \cD(R + 2 H) \pmod{4}$. On the left, truncating
+$J(x^2) = \prod_{k \ge 1} (1 - x^{2 k})^3$ at $N = n + 1$ (via Jacobi's cube identity) yields, for
+every $n \ge 1$,
+\[
+[x^n] \cD\bigl(J(x^2)\bigr) = \sum_{\substack{k \ge 1 \\ 2 k \mid n}} (-6 k)
+= \begin{cases}
+-6 \sigma_1(n / 2) & \text{if } 2 \mid n, \\
+0 & \text{if } 2 \nmid n.
+\end{cases}
+\]
+On the right, write $R(x) + 2 H(x) = 1 + 2 S(x)$ with
+$S(x) = \sum_{k \ge 1} x^{k^2} + \sum_{m \ge 1} x^{2 m(m + 1)} + H(x) \in x \Z[[x]]$. Since
+$(1 + 2 S)^{-1} \equiv 1 \pmod{2}$, one has
+$\cD(1 + 2 S) = 2 (x S')(1 + 2 S)^{-1} \equiv 2 x S' \pmod{4}$, so
+$[x^n] \cD(R + 2 H) \equiv 2 n [x^n] S \pmod{4}$. For $\sum_{m \ge 1} x^{2 m(m + 1)}$, every
+nonzero coefficient occurs at an even exponent $n$, where $2 n \equiv 0 \pmod{4}$. For
+$\sum_{k \ge 1} x^{k^2}$, even squares again contribute $0 \pmod{4}$ and odd squares
+$n = (2 s + 1)^2$ contribute $2 (2 s + 1)^2 \equiv 2 \pmod{4}$. Since
+$6 \sigma_1(m) \equiv 2 \sigma_1(m) \pmod{4}$, we obtain for every $n \ge 1$
+\[
+L_B(n) \equiv 2\, \mathbf{1}_{\mathrm{odd}\,\square}(n)
++ 2 \sigma_1(n / 2)\, \mathbf{1}_{2 \mid n}(n) + 2 n h_n \pmod{4}.
+\]
+
+Setting $H = 0$ proves~\eqref{eq:mod4-split} for the solution $A$ of~\eqref{eq:theta4-bilateral},
+and in particular~\eqref{eq:even} for all $n \ge 1$. To deduce~\eqref{eq:mod4-iff}, we recall the
+classical parity characterization of $\sigma_1(m)$ (Apostol~\cite[Chapter~2]{apostol1976}, Hardy
+and Wright~\cite[Chapter~16]{hardy2008}): by multiplicativity of $\sigma_1$ on the prime
+factorization $m = \prod_p p^{\nu_p(m)}$, the prime $p = 2$ yields
+$\sigma_1(2^e) = 1 + \sum_{i = 1}^e 2^i$, which is always odd, while each odd prime $p$ yields
+$\sigma_1(p^e) = \sum_{i = 0}^e p^i \equiv e + 1 \pmod{2}$, which is odd if and only if $e$ is
+even. Hence $\sigma_1(m)$ is odd if and only if every odd prime divides $m$ to an even power, which
+for $m \ge 1$ holds if and only if $m = k^2$ or $m = 2 k^2$ ($k \ge 1$). Doubling shows that for
+$n = 2 m$, one has $L(2 m) \equiv 2 \pmod{4}$ if and only if $2 m = 2 k^2$ (twice a square) or
+$2 m = 4 k^2 = (2 k)^2$ (an even square). Combining this with the odd case $n = 2 r + 1$, where
+$L(2 r + 1) \equiv 2 \pmod{4}$ if and only if $2 r + 1$ is an odd square (and no odd integer has
+the form $2 k^2$), establishes~\eqref{eq:mod4-iff} for all $n \ge 1$.
+
+To connect $L(n) = [x^n] \cD(A) \in \Z$ with the Mercator logarithm and with OEIS A363568, observe
+that for every $P \in 1 + x \Q[[x]]$, termwise formal differentiation of
+$\log P = \sum_{k \ge 1} (-1)^{k - 1} (P - 1)^k / k$ yields
+$(\log P)' = P' \sum_{j \ge 0} (-1)^j (P - 1)^j = P' P^{-1}$, so
+$n [x^n] \log A = [x^n](x A' A^{-1}) = L(n) \in \Z$ for every $n \ge 1$. Similarly,
+$(\exp L)' = (\exp L) L'$ for every $L \in x \Q[[x]]$, whence $(\exp(-L) P)' = 0$ for $L = \log P$
+gives $\exp(\log P) = P$ and $(\log(\exp L))' = L'$ gives $\log(\exp L) = L$. Moreover, the same
+degree-by-degree recursion as in Section~\ref{subsec:proof-mod8} shows that $A$ is also the unique
+solution of~\eqref{eq:theta4-bilateral} in $1 + x \Q[[x]]$. Hence $L = \log A$ is the unique
+solution of $\cB(\exp L) = \theta_4$ with $L(0) = 0$. Finally, solving the degree-$d$ bilateral
+equations directly for $d = 1, 2, 3$ gives $a(1) = 2$, $a(2) = 11$, $a(3) = 70$ and $L(1) = 2$,
+$L(2) = 18$, $L(3) = 152$, completing the proof of Theorem~\ref{thm:main}. \qed
+
+\section{Partition Congruences, Euler Transform, and 4-Adic Deformations}\label{sec:ext}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ext}\textup{(a)}]
+Since $J(q) = \prod_{j \ge 1} (1 - q^j)^3$, its inverse in $\Z[[q]]$ is
+$J(q)^{-1} = \sum_{k \ge 0} p_3(k) q^k$, and dilating to $q = x^2$ gives
+$J(x^2)^{-1} = \sum_{k \ge 0} p_3(k) x^{2 k}$. Multiplying~\eqref{eq:master-mod4} by $J(x^2)^{-1}$
+yields
+\[
+A(x) \equiv \Biggl(1 + 2 \sum_{j = 1}^{\infty} x^{j^2}
++ 2 \sum_{m = 1}^{\infty} x^{2 m(m + 1)}\Biggr) \sum_{t = 0}^{\infty} p_3(t) x^{2 t} \pmod{4}.
+\]
+Extracting the coefficient of $x^{2 k}$ retains only even squares $j = 2 s$ ($s \ge 1$,
+$j^2 = 4 s^2$, leaving $t = k - 2 s^2$) and all terms $2 m(m + 1)$ ($m \ge 1$, leaving
+$t = k - m(m + 1)$), yielding~\eqref{eq:a-even}. Extracting the coefficient of $x^{2 k + 1}$ kills
+both $1$ and $2 \sum_{m \ge 1} x^{2 m(m + 1)}$ and retains only odd squares $j = 2 r + 1$
+($r \ge 0$, $j^2 = 4 r(r + 1) + 1$, leaving $t = k - 2 r(r + 1)$), yielding~\eqref{eq:a-odd}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ext}\textup{(b)}]
+For each $k \ge 1$ and $e \in \Z$, the factor $(1 - x^k)^{-e} \in 1 + x^k \Z[[x]]$ satisfies
+$[x^k](1 - x^k)^{-e} = e$ and $[x^i](1 - x^k)^{-e} = [x^i] 1$ for $i < k$. Thus setting $e_0 = 0$
+and recursively $e_n = a(n) - [x^n] \prod_{k = 1}^{n - 1} (1 - x^k)^{-e_k}$ for $n \ge 1$ uniquely
+determines $e_k \in \Z$ with $[x^d] A = [x^d] \prod_{k = 1}^N (1 - x^k)^{-e_k}$ for all $d \le N$.
+Applying $\cD$ gives $L(n) = \sum_{d \mid n} d e_d$ for every $n \ge 1$, and M\"obius inversion
+(Apostol~\cite[Chapter~2]{apostol1976}) yields $n e_n = \sum_{d \mid n} \mu(n / d) L(d)$, where
+$\mu$ is the M\"obius function.
+
+When $k \ge 1$ is odd, every divisor $d \mid k$ is odd, so~\eqref{eq:mod4-split} gives
+\[
+k e_k \equiv 2 \sum_{\substack{d \mid k \\ d = \square}} \mu(k / d) \pmod{4}.
+\]
+The arithmetic function $g(k) = \sum_{d \mid k,\, d = \square} \mu(k / d)$ is the Dirichlet
+convolution of the indicator of squares with $\mu$, hence multiplicative; on any prime power $p^a$,
+its value is $(-1)^a \in \{1, -1\}$ (Liouville's function $\lambda(k)$), so $g(k) \in \{1, -1\}$ is
+odd and $2 g(k) \equiv 2 \pmod{4}$. Thus $k e_k \equiv 2 \pmod{4}$, forcing $e_k$ to be even;
+writing $e_k = 2 w$ and $k = 2 s + 1$ gives $2 w \equiv (2 s + 1)(2 w) \equiv 2 \pmod{4}$, so
+$e_k \equiv 2 \pmod{4}$.
+
+When $n = 2 u$ with $u \ge 1$ odd, the divisors of $2 u$ partition into $\{d : d \mid u\}$ and
+$\{2 d : d \mid u\}$; since $\mu(2 u / d) = -\mu(u / d)$ and $\mu(2 u / (2 d)) = \mu(u / d)$, one
+obtains
+\[
+2 u e_{2 u} = \sum_{d \mid u} \mu(u / d)\bigl(L(2 d) - L(d)\bigr).
+\]
+For every odd $d \ge 1$, $d$ cannot equal $2 r^2$, so $\sigma_1(d)$ is odd if and only if $d$ is a
+square; hence $L(2 d) \equiv 2 \sigma_1(d) \equiv L(d) \pmod{4}$ by~\eqref{eq:mod4-split}. Every
+summand is therefore divisible by $4$, so $4 \mid 2 u e_{2 u}$, meaning $2 \mid u e_{2 u}$, and
+since $u$ is odd this implies $2 \mid e_{2 u}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ext}\textup{(c)}]
+The congruence~\eqref{eq:deform} and its invariance criterion follow directly from the deformed
+formula for $L_B(n)$ in Section~\ref{sec:proof-main} by comparing with $H = 0$, since
+$2(2 r + 1) h_{2 r + 1} \equiv 0 \pmod{4}$ if and only if $2 \mid h_{2 r + 1}$. For
+$\theta_3(x) = 1 + 2 \sum_{k \ge 1} x^{k^2}$, comparing with
+$\theta_4(x) = 1 + 2 \sum_{k \ge 1} (-1)^k x^{k^2}$ gives $\theta_3 = \theta_4 + 4 H$ with
+$H(x) = \sum_{r \ge 0} x^{(2 r + 1)^2}$. For even $n = 2 m$, $L_3(2 m) \equiv L(2 m) \pmod{4}$ is
+congruent to $2 \pmod{4}$ if and only if $n = 2 r^2$ or $n = 4 r^2$ ($r \ge 1$). For odd
+$n = 2 s + 1$,
+$L_3(2 s + 1) \equiv 2 \mathbf{1}_{\square}(n) + 2 n \mathbf{1}_{\square}(n)
+= 2(n + 1) \mathbf{1}_{\square}(n) \equiv 0 \pmod{4}$,
+cancelling every odd square and proving~\eqref{eq:theta3-iff}.
+\end{proof}
+
+\section{Formal Verification Summary}\label{sec:lean}
+
+All definitions, intermediate lemmas, and main theorems in Sections~\ref{sec:intro}--\ref{sec:ext}
+are formalized in Lean~4 with Mathlib in \texttt{OeisA363574.lean} within the namespace
+\texttt{OeisA363574}, importing only three Mathlib modules:
+\begin{itemize}
+\item \leandecl{Mathlib.NumberTheory.ArithmeticFunction.Moebius},
+\item \leandecl{Mathlib.RingTheory.LaurentSeries}, and
+\item \leandecl{Mathlib.RingTheory.PowerSeries.Derivative}.
+\end{itemize}
+Every exported theorem depends only on the axioms \leandecl{propext}, \leandecl{Classical.choice},
+and \leandecl{Quot.sound}, with zero unproved assumptions.
+
+{\raggedright
+The $22$ public definitions in \texttt{OeisA363574.lean}, in ascending source order, comprise the
+formal Laurent indeterminate \leandecl{laurentX} (\texttt{\#L40}), embedding \leandecl{toLaurentQ}
+(\texttt{\#L44}), formal convergence predicate \leandecl{HasFormalBilateralSum} (\texttt{\#L50}),
+theta and bilateral summands \leandecl{theta4Term} (\texttt{\#L56}), \leandecl{theta3Term}
+(\texttt{\#L60}), and \leandecl{bilateralSummand} (\texttt{\#L65}), equation predicates
+\leandecl{SatisfiesBilateralEq} (\texttt{\#L70}), \leandecl{SatisfiesTheta4Eq} (\texttt{\#L75}),
+and \leandecl{SatisfiesTheta3Eq} (\texttt{\#L81}), formal Mercator logarithm and exponential
+\leandecl{formalLogCoeff} (\texttt{\#L87}), \leandecl{formalExpQ} (\texttt{\#L94}), and
+\leandecl{SatisfiesA363568Eq} (\texttt{\#L100}), the target predicate
+\leandecl{IsSquareOrTwiceSquare} (\texttt{\#L110}), the canonical integral power series
+\leandecl{theta4Series} (\texttt{\#L114}), \leandecl{theta3Series} (\texttt{\#L120}),
+\leandecl{jacobiCube} (\texttt{\#L127}), \leandecl{gaussPsi} (\texttt{\#L134}),
+\leandecl{stretchSeries} (\texttt{\#L139}), and \leandecl{modFourRemainder} (\texttt{\#L144}), and
+the arithmetic invariants \leandecl{logDerivCoeff} (\texttt{\#L150}), \leandecl{threeColorPart}
+(\texttt{\#L156}), and \leandecl{eulerFactor} (\texttt{\#L160}).\par}
+
+\medskip
+
+Table~\ref{tab:lean} records the correspondence between the mathematical results of this paper and
+all $16$ exported theorems of \texttt{OeisA363574.lean} in ascending source order.
+
+\begin{table}[ht]
+\centering
+\caption{Exported theorems in \texttt{OeisA363574.lean} (namespace \texttt{OeisA363574}).}\label{tab:lean}
+{\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llrl@{}}
+\toprule
+Result & Exported Lean theorem & Line & Content \\
+\midrule
+Thm.~\ref{thm:companion} & \texttt{bilateral\_vanishing\_identity} & \texttt{\#L1026} & $\sum_{n \in \Z} x^n (B - x^n)^n = 0$ \\
+Thm.~\ref{thm:companion} & \texttt{hanna\_companion\_identities} & \texttt{\#L1247} & Companion formulas \eqref{eq:comp-12}--\eqref{eq:comp-45} \\
+Thm.~\ref{thm:mod8}(a) & \texttt{bilateral\_mod\_eight} & \texttt{\#L2156} & Modulo-$8$ collapse \eqref{eq:mod8} \\
+Thm.~\ref{thm:mod8}(b) & \texttt{existsUnique\_bilateral\_solution\_iff} & \texttt{\#L2391} & Solvability $F \in 1 + 2 x \Z[[x]]$ \\
+Thm.~\ref{thm:mod8}(c) & \texttt{master\_congruences\_mod\_two\_and\_four} & \texttt{\#L2716} & Congruences \eqref{eq:master-mod2} and \eqref{eq:master-mod4} \\
+Eq.~\eqref{eq:jtp-products}, $J$ & \texttt{jacobi\_cube\_product\_identity} & \texttt{\#L3267} & $\prod_{k \ge 1} (1 - q^k)^3 = J(q)$ \\
+Eq.~\eqref{eq:jtp-products}, $\psi$ & \texttt{gauss\_psi\_product\_identity} & \texttt{\#L3420} & Gauss product for $\psi(q)$ \\
+Eq.~\eqref{eq:jtp-products}, $\theta_4$ & \texttt{jacobi\_theta4\_product\_identity} & \texttt{\#L3640} & Jacobi product for $\theta_4(q)$ \\
+Thm.~\ref{thm:main}, \eqref{eq:mod4-split} & \texttt{logDeriv\_mod\_four\_formula} & \texttt{\#L4433} & Odd-square and $2 \sigma_1(m)$ law \\
+Thm.~\ref{thm:main}(a) & \texttt{hanna\_a363574\_conjectures} & \texttt{\#L4726} & Conjectures (1)--(2), A363574 \\
+Thm.~\ref{thm:main}(b) & \texttt{hanna\_a363568\_conjectures} & \texttt{\#L4746} & Conjectures (1)--(2), A363568 \\
+Thm.~\ref{thm:main} & \texttt{initial\_terms\_a363574\_and\_a363568} & \texttt{\#L5138} & Values $a(0..3)$ and $L(1..3)$ \\
+Thm.~\ref{thm:ext}(a) & \texttt{coeff\_mod\_four\_three\_color\_partitions} & \texttt{\#L5190} & Formulas \eqref{eq:a-even}--\eqref{eq:a-odd} via $p_3(k)$ \\
+Thm.~\ref{thm:ext}(b) & \texttt{euler\_product\_exponents} & \texttt{\#L5698} & Euler-product law \eqref{eq:euler-cong} \\
+Thm.~\ref{thm:ext}(c) & \texttt{four\_adic\_deformation\_theorem} & \texttt{\#L6077} & Deformations $\theta_4 + 4 H$, \eqref{eq:deform} \\
+Thm.~\ref{thm:ext}(c), $\theta_3$ & \texttt{theta3\_bilateral\_conjectures} & \texttt{\#L6145} & Existence and \eqref{eq:theta3-iff} for $\theta_3$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{thebibliography}{99}
+
+\bibitem{andrews1965}
+G.~E. Andrews, \emph{A simple proof of Jacobi's triple product identity}, Proc. Amer. Math. Soc.
+\textbf{16} (1965), no.~2, 333--334, \url{https://doi.org/10.2307/2033875}.
+
+\bibitem{apostol1976}
+T.~M. Apostol, \emph{Introduction to Analytic Number Theory}, Undergraduate Texts in Mathematics,
+Springer, New York, 1976, \url{https://doi.org/10.1007/978-1-4757-5579-4}.
+
+\bibitem{gasper2004}
+G.~Gasper and M.~Rahman, \emph{Basic Hypergeometric Series}, 2nd ed., Encyclopedia of Mathematics
+and its Applications, vol.~96, Cambridge University Press, Cambridge, 2004,
+\url{https://doi.org/10.1017/CBO9780511526251}.
+
+\bibitem{hanna2022}
+Paul~D. Hanna, \emph{Sequence A357227 in The On-Line Encyclopedia of Integer Sequences}, October
+17, 2022, \url{https://oeis.org/A357227}.
+
+\bibitem{hanna2023a}
+Paul~D. Hanna, \emph{Sequence A363568 in The On-Line Encyclopedia of Integer Sequences}, June 11,
+2023, \url{https://oeis.org/A363568}.
+
+\bibitem{hanna2023b}
+Paul~D. Hanna, \emph{Sequence A363574 in The On-Line Encyclopedia of Integer Sequences}, June 10,
+2023, \url{https://oeis.org/A363574}.
+
+\bibitem{hardy2008}
+G.~H. Hardy and E.~M. Wright, \emph{An Introduction to the Theory of Numbers}, 6th ed., Oxford
+University Press, Oxford, 2008, \url{https://doi.org/10.1093/oso/9780199219858.001.0001}.
+
+\bibitem{hirschhorn2017}
+M.~D. Hirschhorn, \emph{The Power of $q$: A Personal Journey}, Developments in Mathematics,
+vol.~49, Springer, Cham, 2017, \url{https://doi.org/10.1007/978-3-319-57762-3}.
+
+\bibitem{jacobi1829}
+C.~G.~J. Jacobi, \emph{Suite des notices sur les fonctions elliptiques}, J. Reine Angew. Math.
+\textbf{4} (1829), 185--193, \url{https://doi.org/10.1515/crll.1829.4.185}.
+
+\bibitem{lewis1984}
+R.~P. Lewis, \emph{A combinatorial proof of the triple product identity}, Amer. Math. Monthly
+\textbf{91} (1984), no.~7, 420--423, \url{https://doi.org/10.1080/00029890.1984.11971451}.
+
+\bibitem{oeis000716}
+OEIS Foundation Inc., \emph{Sequence A000716 in The On-Line Encyclopedia of Integer Sequences},
+\url{https://oeis.org/A000716}.
+
+\bibitem{oeis002448}
+OEIS Foundation Inc., \emph{Sequence A002448 in The On-Line Encyclopedia of Integer Sequences},
+\url{https://oeis.org/A002448}.
+
+\bibitem{oeis028982}
+OEIS Foundation Inc., \emph{Sequence A028982 in The On-Line Encyclopedia of Integer Sequences},
+\url{https://oeis.org/A028982}.
+
+\bibitem{stanley1999}
+R.~P. Stanley, \emph{Enumerative Combinatorics}, Vol.~2, Cambridge Studies in Advanced Mathematics,
+vol.~62, Cambridge University Press, Cambridge, 1999,
+\url{https://doi.org/10.1017/CBO9780511609589}.
+
+\end{thebibliography}
+
+\end{document}

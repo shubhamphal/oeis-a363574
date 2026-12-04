@@ -1,0 +1,307 @@
+version: "v0.4"
+
+project:
+  name: "oeis-a363574"
+  description: >-
+    Lean 4 / Mathlib formalization of the companion paper
+    paper/oeis_a363574.tex proving unique integral solvability and resolving in
+    the affirmative both logarithmic congruence conjectures posed by Paul D.
+    Hanna on OEIS A363574 (June 10, 2023) and the paired logarithmic sequence
+    OEIS A363568 (June 11, 2023) for the formal power series A(x) in Z[[x]]
+    defined by the bilateral functional equation theta_4(x) = sum_{n in Z}
+    x^n * (2 * A(x) - x^n)^(n - 1), where theta_4(x) = sum_{n in Z} (-1)^n *
+    x^(n^2) is the fourth Jacobi theta series: for every n >= 1, L(n) =
+    [x^n / n] log A(x) is an even integer, and L(n) = 2 (mod 4) holds if and
+    only if n = k^2 or n = 2 * k^2 for some k >= 1 (OEIS A028982). Also proves
+    the universal bilateral vanishing identity sum_{n in Z} x^n * (B - x^n)^n =
+    0 and all five companion identities in OEIS A363574, the unconditional
+    modulo-8 collapse B(A) = -theta_4(x) - 2 * A(x) * J(x^2) + 4 * A(x)^2 *
+    psi(x^8) (mod 8) and the solvability criterion F in 1 + 2 * x * Z[[x]],
+    first-principles finite q-binomial proofs of the Jacobi cube, Gauss psi,
+    and Jacobi theta_4 product identities, exact modulo-4 formulas for a(n) via
+    three-colored partitions p_3(k) (OEIS A000716), Euler-product exponent
+    congruences e_k = 2 (mod 4) and e_{2 k} = 0 (mod 2) for odd k >= 1, and
+    the modulo-4 classification of all 4-adic deformations F = theta_4 + 4 * H
+    including the third Jacobi theta series theta_3(x).
+  authors:
+    - "Shubham Milind Phal"
+    - "Gemini (Google DeepMind)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Shubham Milind Phal"
+
+classification:
+  arxiv: ["math.NT", "math.CO"]
+  msc2020: ["11F27", "05A15", "11A25", "11P83"]
+
+sources:
+  - title: "Dyadic and Modulo-4 Logarithmic Congruences for a Jacobi-Theta Bilateral Generating Function"
+    authors:
+      - "Shubham Milind Phal"
+      - "Gemini (Google DeepMind)"
+    type: "original-proof"
+    location: "paper/oeis_a363574.tex"
+    relationship: "other"
+    note: "Complete affirmative proof of Conjectures (1) and (2) of Paul D. Hanna on OEIS A363574 and OEIS A363568, universal bilateral vanishing and five companion identities, unconditional modulo-8 bilateral collapse and general solvability criterion, finite q-binomial proofs of the Jacobi cube, Gauss psi, and Jacobi theta_4 products, modulo-4 three-colored partition formulas, Euler-product exponent congruences, and 4-adic and theta_3 deformation theorems, formalized in Lean 4 with companion AMS paper (paper/oeis_a363574.tex, paper/oeis_a363574.pdf)."
+    license: "Apache-2.0"
+    author_endorsement: "participated"
+  - title: "Sequence A363574 in The On-Line Encyclopedia of Integer Sequences"
+    authors:
+      - "Paul D. Hanna"
+    id: "https://oeis.org/A363574"
+    type: "other"
+    location: "The On-Line Encyclopedia of Integer Sequences, https://oeis.org/A363574 (June 10, 2023)"
+    relationship: "background"
+    note: "Defines A(x) by theta_4(x) = sum_{n in Z} x^n * (2 * A(x) - x^n)^(n - 1), records the universal vanishing identity and companion bilateral representations, and poses Conjectures (1) and (2) on [x^n / n] log A(x) modulo 2 and modulo 4."
+    license: "CC-BY-SA-4.0"
+    author_endorsement: "not-contacted"
+  - title: "Sequence A363568 in The On-Line Encyclopedia of Integer Sequences"
+    authors:
+      - "Paul D. Hanna"
+    id: "https://oeis.org/A363568"
+    type: "other"
+    location: "The On-Line Encyclopedia of Integer Sequences, https://oeis.org/A363568 (June 11, 2023)"
+    relationship: "background"
+    note: "Paired sequence of normalized logarithmic coefficients L(n) = [x^n / n] log A(x) satisfying theta_4(x) = sum_{n in Z} x^n * (2 * exp(L(x)) - x^n)^(n - 1), stating the same pair of open modulo-2 and modulo-4 conjectures."
+    license: "CC-BY-SA-4.0"
+    author_endorsement: "not-contacted"
+  - title: "The Power of q: A Personal Journey"
+    authors:
+      - "Michael D. Hirschhorn"
+    id: "https://doi.org/10.1007/978-3-319-57762-3"
+    type: "book"
+    location: "Developments in Mathematics, vol. 49, Springer, Cham, 2017, https://doi.org/10.1007/978-3-319-57762-3"
+    relationship: "background"
+    note: "Background reference on the Jacobi triple product identity, Jacobi's triangular cube identity, and Gauss's triangular-number series."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+status:
+  completeness: "complete"
+  scope_summary: >-
+    Complete axiom-clean Lean 4 formalization of all 16 exported theorems and
+    22 tactic-free public definitions in namespace OeisA363574: universal
+    bilateral vanishing sum_{n in Z} x^n * (B - x^n)^n = 0 over Q[[x]] and all
+    five companion bilateral identities in LaurentSeries Q; unconditional
+    modulo-8 collapse of the bilateral operator on 1 + x * Z[[x]], unique
+    solvability characterization F in 1 + 2 * x * Z[[x]], and the master
+    modulo-2 and modulo-4 congruences; first-principles finite q-binomial
+    proofs of the Jacobi cube, Gauss psi, and Jacobi theta_4 infinite-product
+    identities; exact modulo-4 logarithmic derivative formula in terms of odd
+    squares and 2 * sigma_1(m); affirmative resolution of Conjectures (1) and
+    (2) for both OEIS A363574 and OEIS A363568 together with initial terms
+    a(0..3) and L(1..3); modulo-4 coefficient congruences in terms of
+    three-colored partitions p_3(k); Euler-product factorization and odd/twice-
+    odd exponent congruences; and the 4-adic deformation theorem together with
+    its theta_3 bilateral specialization.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Google DeepMind multi-agent proving harness"
+      tool_setup: >-
+        Gemini multi-agent system performing proof construction, Lean 4
+        formalization against Mathlib, kernel and axiom verification,
+        comparator checking, and AMS paper preparation.
+      scope: >-
+        Affirmative resolution of Conjectures (1) and (2) of Paul D. Hanna on
+        OEIS A363574 and OEIS A363568, proofs of bilateral vanishing, companion
+        identities, modulo-8 collapse, unique solvability, Jacobi and Gauss
+        product identities, modulo-4 three-colored partition formulas, Euler
+        transform congruences, and 4-adic and theta_3 deformations, Lean 4
+        formalization in OeisA363574.lean, and companion exposition
+        paper/oeis_a363574.tex.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Shubham Milind Phal"
+  notes: >-
+    Verified all 22 public definitions and 16 exported theorem statements
+    against OEIS A363574, OEIS A363568, and Sections 1-6 of
+    paper/oeis_a363574.tex, independently verified all 99 entries of Table 1,
+    all 23 published terms of A363574, all 22 published terms of A363568, and
+    equations (1)-(24) in exact Python arithmetic, checked zero-sorry and
+    standard-axiom-only compilation under mathlibStandardSet linters at default
+    heartbeat limits, verified Challenge.lean against Solution.lean with
+    comparator, and checked exact line alignment with paper/oeis_a363574.tex.
+
+dependencies:
+  lean: "leanprover/lean4:v4.35.0-rc2"
+  mathlib: "v4.35.0-rc2"
+
+entrypoints:
+  - path: "OeisA363574.lean"
+    description: >-
+      Self-contained definitions and proofs resolving Conjectures (1) and (2)
+      of Paul D. Hanna on OEIS A363574 and OEIS A363568 and establishing the
+      universal bilateral vanishing identity, modulo-8 collapse, Jacobi and
+      Gauss product identities, three-colored partition congruences, Euler
+      transform congruences, and 4-adic and theta_3 deformation laws.
+  - path: "Challenge.lean"
+    description: >-
+      Statement-only challenge module containing all 22 tactic-free public
+      definitions and 16 exported theorem signatures for comparator
+      verification.
+  - path: "Solution.lean"
+    description: >-
+      Solution entrypoint re-exporting OeisA363574 for comparator verification.
+
+alignment:
+  fidelity: "exact"
+  definitions:
+    - lean: "OeisA363574.laurentX"
+      source: "Section 1.2 and Section 7 of paper/oeis_a363574.tex"
+      note: "Formal indeterminate x = HahnSeries.single 1 1 in LaurentSeries Q."
+    - lean: "OeisA363574.toLaurentQ"
+      source: "Section 1.2 and Section 7 of paper/oeis_a363574.tex"
+      note: "Canonical embedding of PowerSeries Z into LaurentSeries Q."
+    - lean: "OeisA363574.HasFormalBilateralSum"
+      source: "Section 1.2 and Section 7 of paper/oeis_a363574.tex"
+      note: "Formal coefficient-wise convergence of a Z-indexed family in LaurentSeries Q to a limit series S."
+    - lean: "OeisA363574.theta4Term"
+      source: "Section 1.1, eq. (1), and Section 7 of paper/oeis_a363574.tex; OEIS A363574"
+      note: "Bilateral summand (-1)^n * x^(n^2) of the fourth Jacobi theta series theta_4(x) in LaurentSeries Q."
+    - lean: "OeisA363574.theta3Term"
+      source: "Theorem 1.4(c) and Section 7 of paper/oeis_a363574.tex"
+      note: "Bilateral summand x^(n^2) of the third Jacobi theta series theta_3(x) in LaurentSeries Q."
+    - lean: "OeisA363574.bilateralSummand"
+      source: "Section 1.1, eq. (1), and Section 1.2 of paper/oeis_a363574.tex; OEIS A363574"
+      note: "Genuine integer-exponent bilateral summand x^n * (2 * A(x) - x^n)^(n - 1) in LaurentSeries Q."
+    - lean: "OeisA363574.SatisfiesBilateralEq"
+      source: "Theorem 1.2(b) and Section 7 of paper/oeis_a363574.tex"
+      note: "General bilateral equation predicate B(A) = F in LaurentSeries Q for A, F in PowerSeries Z."
+    - lean: "OeisA363574.SatisfiesTheta4Eq"
+      source: "Section 1.1, eq. (1), and Theorem 1.1(a) of paper/oeis_a363574.tex; OEIS A363574"
+      note: "Defining bilateral equation theta_4(x) = sum_{n in Z} x^n * (2 * A(x) - x^n)^(n - 1) for OEIS A363574."
+    - lean: "OeisA363574.SatisfiesTheta3Eq"
+      source: "Theorem 1.4(c) and Section 7 of paper/oeis_a363574.tex"
+      note: "Analogous bilateral equation theta_3(x) = sum_{n in Z} x^n * (2 * A_3(x) - x^n)^(n - 1)."
+    - lean: "OeisA363574.formalLogCoeff"
+      source: "Section 1.1, eq. (2), and Theorem 1.1(a) of paper/oeis_a363574.tex; OEIS A363574 and A363568"
+      note: "Degree-n coefficient [x^n] log A(x) of the formal Mercator logarithm over Q."
+    - lean: "OeisA363574.formalExpQ"
+      source: "Section 1.1 and Theorem 1.1(b) of paper/oeis_a363574.tex; OEIS A363568"
+      note: "Formal exponential series exp(L) in PowerSeries Q."
+    - lean: "OeisA363574.SatisfiesA363568Eq"
+      source: "Section 1.1 and Theorem 1.1(b) of paper/oeis_a363574.tex; OEIS A363568"
+      note: "Defining bilateral equation theta_4(x) = sum_{n in Z} x^n * (2 * exp(L(x)) - x^n)^(n - 1) with L(0) = 0."
+    - lean: "OeisA363574.IsSquareOrTwiceSquare"
+      source: "Section 1.1 and Theorem 1.1, eq. (4), of paper/oeis_a363574.tex; OEIS A028982"
+      note: "Predicate that n = k^2 or n = 2 * k^2 for some positive integer k >= 1."
+    - lean: "OeisA363574.theta4Series"
+      source: "Section 1.1 and Section 3.1 of paper/oeis_a363574.tex; OEIS A002448"
+      note: "Integral formal power series theta_4(x) = 1 + 2 * sum_{k >= 1} (-1)^k * x^(k^2) in PowerSeries Z."
+    - lean: "OeisA363574.theta3Series"
+      source: "Theorem 1.4(c) and Section 6 of paper/oeis_a363574.tex"
+      note: "Integral formal power series theta_3(x) = 1 + 2 * sum_{k >= 1} x^(k^2) in PowerSeries Z."
+    - lean: "OeisA363574.jacobiCube"
+      source: "Section 1.2, eq. (7), and Section 4 of paper/oeis_a363574.tex"
+      note: "Jacobi triangular cube series J(q) = sum_{m >= 0} (-1)^m * (2 * m + 1) * q^(m * (m + 1) / 2)."
+    - lean: "OeisA363574.gaussPsi"
+      source: "Section 1.2, eq. (7), and Section 4 of paper/oeis_a363574.tex"
+      note: "Gauss triangular-number series psi(q) = sum_{m >= 0} q^(m * (m + 1) / 2)."
+    - lean: "OeisA363574.stretchSeries"
+      source: "Section 3.1 and Section 7 of paper/oeis_a363574.tex"
+      note: "Dilation operator P(x) |-> P(x^s) on PowerSeries Z."
+    - lean: "OeisA363574.modFourRemainder"
+      source: "Theorem 1.2(c), eq. (10), of paper/oeis_a363574.tex"
+      note: "Modulo-4 target series R(x) = 1 + 2 * sum_{k >= 1} x^(k^2) + 2 * sum_{m >= 1} x^(2 * m * (m + 1))."
+    - lean: "OeisA363574.logDerivCoeff"
+      source: "Section 5 and Theorem 1.1 of paper/oeis_a363574.tex"
+      note: "Integral logarithmic-derivative coefficient L_P(n) = [x^n](x * P'(x) * P(x)^(-1))."
+    - lean: "OeisA363574.threeColorPart"
+      source: "Section 1.2 and Theorem 1.4(a) of paper/oeis_a363574.tex; OEIS A000716"
+      note: "Three-colored partition number p_3(k) = [q^k] J(q)^(-1) = [q^k] prod_{j >= 1} (1 - q^j)^(-3)."
+    - lean: "OeisA363574.eulerFactor"
+      source: "Theorem 1.4(b) and Section 6 of paper/oeis_a363574.tex"
+      note: "Single Euler-product factor (1 - x^k)^(-e) in PowerSeries Z for k >= 1 and e in Z."
+  statements:
+    - lean: "OeisA363574.bilateral_vanishing_identity"
+      kind: "theorem"
+      source: "Theorem 1.3 and Section 2.2 of paper/oeis_a363574.tex; OEIS A363574"
+      fidelity: "exact"
+      note: "Universal formal bilateral vanishing identity sum_{n in Z} x^n * (B(x) - x^n)^n = 0 in LaurentSeries Q for every B in PowerSeries Q."
+    - lean: "OeisA363574.hanna_companion_identities"
+      kind: "theorem"
+      source: "Theorem 1.3, eqs. (12)-(14), of paper/oeis_a363574.tex; OEIS A363574"
+      fidelity: "exact"
+      note: "All five companion bilateral formal series identities for any solution A in Z[[x]] of the OEIS A363574 equation."
+    - lean: "OeisA363574.bilateral_mod_eight"
+      kind: "theorem"
+      source: "Theorem 1.2(a), eq. (8), of paper/oeis_a363574.tex"
+      fidelity: "exact"
+      note: "Unconditional modulo-8 collapse B(A)(x) = -theta_4(x) - 2 * A(x) * J(x^2) + 4 * A(x)^2 * psi(x^8) (mod 8) for all A in 1 + x * Z[[x]]."
+    - lean: "OeisA363574.existsUnique_bilateral_solution_iff"
+      kind: "theorem"
+      source: "Theorem 1.2(b) of paper/oeis_a363574.tex"
+      fidelity: "exact"
+      note: "Existence in 1 + x * Z[[x]] and global uniqueness in Z[[x]] for B(A) = F hold if and only if F in 1 + 2 * x * Z[[x]]."
+    - lean: "OeisA363574.master_congruences_mod_two_and_four"
+      kind: "theorem"
+      source: "Theorem 1.2(c), eqs. (9)-(10), of paper/oeis_a363574.tex"
+      fidelity: "exact"
+      note: "Master coefficient-wise congruences A(x) * psi(x^2) = 1 (mod 2) and A(x) * J(x^2) = R(x) (mod 4)."
+    - lean: "OeisA363574.jacobi_cube_product_identity"
+      kind: "theorem"
+      source: "Section 1.2, eq. (11), and Section 4 of paper/oeis_a363574.tex"
+      fidelity: "exact"
+      note: "Jacobi's cube identity prod_{k >= 1} (1 - q^k)^3 = J(q) proved from the finite q-binomial triple product."
+    - lean: "OeisA363574.gauss_psi_product_identity"
+      kind: "theorem"
+      source: "Section 1.2, eq. (11), and Section 4 of paper/oeis_a363574.tex"
+      fidelity: "exact"
+      note: "Gauss's triangular-series product identity psi(q) * prod_{k >= 1} (1 - q^k) = prod_{k >= 1} (1 - q^(2 k))^2."
+    - lean: "OeisA363574.jacobi_theta4_product_identity"
+      kind: "theorem"
+      source: "Section 1.2, eq. (11), and Section 4 of paper/oeis_a363574.tex"
+      fidelity: "exact"
+      note: "Jacobi's triple product specialization prod_{k >= 1} (1 - q^(2 k)) * (1 - q^(2 k - 1))^2 = theta_4(q)."
+    - lean: "OeisA363574.logDeriv_mod_four_formula"
+      kind: "theorem"
+      source: "Theorem 1.1(a), eq. (5), and Section 5 of paper/oeis_a363574.tex"
+      fidelity: "exact"
+      note: "Exact modulo-4 evaluation of L(2 r + 1) by the odd-square indicator and L(2 m) by 2 * sigma_1(m)."
+    - lean: "OeisA363574.hanna_a363574_conjectures"
+      kind: "theorem"
+      source: "Theorem 1.1(a), eqs. (3)-(4), of paper/oeis_a363574.tex; OEIS A363574"
+      fidelity: "exact"
+      note: "Unique integral existence of A in Z[[x]] and affirmative proof of Conjectures (1) and (2) of Paul D. Hanna on OEIS A363574."
+    - lean: "OeisA363574.hanna_a363568_conjectures"
+      kind: "theorem"
+      source: "Theorem 1.1(b) of paper/oeis_a363574.tex; OEIS A363568"
+      fidelity: "exact"
+      note: "Unique existence of L in Q[[x]] with L(0) = 0 and affirmative proof of Conjectures (1) and (2) of Paul D. Hanna on OEIS A363568."
+    - lean: "OeisA363574.initial_terms_a363574_and_a363568"
+      kind: "theorem"
+      source: "Theorem 1.1(a) and Table 1 of paper/oeis_a363574.tex; OEIS A363574 and A363568"
+      fidelity: "exact"
+      note: "Exact initial values a(0) = 1, a(1) = 2, a(2) = 11, a(3) = 70 and L(1) = 2, L(2) = 18, L(3) = 152."
+    - lean: "OeisA363574.coeff_mod_four_three_color_partitions"
+      kind: "theorem"
+      source: "Theorem 1.4(a), eqs. (15)-(16), of paper/oeis_a363574.tex"
+      fidelity: "exact"
+      note: "Exact modulo-4 and modulo-2 formulas for a(2 k) and a(2 k + 1) in terms of three-colored partitions p_3."
+    - lean: "OeisA363574.euler_product_exponents"
+      kind: "theorem"
+      source: "Theorem 1.4(b), eq. (17), of paper/oeis_a363574.tex"
+      fidelity: "exact"
+      note: "Unique integral Euler-product representation A(x) = prod_{k >= 1} (1 - x^k)^(-e_k) with e_k = 2 (mod 4) and e_{2 k} = 0 (mod 2) for all odd k >= 1."
+    - lean: "OeisA363574.four_adic_deformation_theorem"
+      kind: "theorem"
+      source: "Theorem 1.4(c), eq. (18), of paper/oeis_a363574.tex"
+      fidelity: "exact"
+      note: "Deformed congruence L_B(n) = L(n) + 2 * n * h_n (mod 4) across B(B) = theta_4 + 4 * H and exact modulo-4 invariance criterion."
+    - lean: "OeisA363574.theta3_bilateral_conjectures"
+      kind: "theorem"
+      source: "Theorem 1.4(c), eq. (19), of paper/oeis_a363574.tex"
+      fidelity: "exact"
+      note: "Unique integral existence and modulo-2 and modulo-4 logarithmic laws for the theta_3 bilateral equation."

@@ -1,0 +1,28 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "OeisA363574.bilateral_vanishing_identity",
+    "OeisA363574.hanna_companion_identities",
+    "OeisA363574.bilateral_mod_eight",
+    "OeisA363574.existsUnique_bilateral_solution_iff",
+    "OeisA363574.master_congruences_mod_two_and_four",
+    "OeisA363574.jacobi_cube_product_identity",
+    "OeisA363574.gauss_psi_product_identity",
+    "OeisA363574.jacobi_theta4_product_identity",
+    "OeisA363574.logDeriv_mod_four_formula",
+    "OeisA363574.hanna_a363574_conjectures",
+    "OeisA363574.hanna_a363568_conjectures",
+    "OeisA363574.initial_terms_a363574_and_a363568",
+    "OeisA363574.coeff_mod_four_three_color_partitions",
+    "OeisA363574.euler_product_exponents",
+    "OeisA363574.four_adic_deformation_theorem",
+    "OeisA363574.theta3_bilateral_conjectures"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
