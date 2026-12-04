@@ -87,7 +87,7 @@ noncomputable def modFourRemainder : PowerSeries ℤ :=
 
 noncomputable def logDerivCoeff (A : PowerSeries ℤ) (n : ℕ) : ℤ :=
   PowerSeries.coeff n
-    (PowerSeries.X * PowerSeries.derivative ℤ A * PowerSeries.invOfUnit A 1)
+    (PowerSeries.X * PowerSeries.derivative A * PowerSeries.invOfUnit A 1)
 
 noncomputable def threeColorPart (k : ℕ) : ℤ :=
   PowerSeries.coeff k (PowerSeries.invOfUnit jacobiCube 1)

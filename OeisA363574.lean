@@ -149,7 +149,7 @@ noncomputable def modFourRemainder : PowerSeries ℤ :=
 `A ∈ ℤ[[x]]` with unit constant term `1`. -/
 noncomputable def logDerivCoeff (A : PowerSeries ℤ) (n : ℕ) : ℤ :=
   PowerSeries.coeff n
-    (PowerSeries.X * PowerSeries.derivative ℤ A * PowerSeries.invOfUnit A 1)
+    (PowerSeries.X * PowerSeries.derivative A * PowerSeries.invOfUnit A 1)
 
 /-- The 3-colored partition number `p_3(k) = [q^k] ∏_{j ≥ 1} (1 - q^j)^(-3)` (OEIS A000716),
 expressed via `[q^k] J(q)^(-1)`. -/
@@ -3911,7 +3911,7 @@ theorem jacobi_theta4_product_identity (N d : ℕ) (hd : d < 2 * N) :
 /-! ## Section 5: Logarithmic derivatives, log-exp equivalence, and OEIS A363574 / A363568 -/
 
 private noncomputable def logDerivSeries (P : PowerSeries ℤ) : PowerSeries ℤ :=
-  PowerSeries.X * PowerSeries.derivative ℤ P * PowerSeries.invOfUnit P 1
+  PowerSeries.X * PowerSeries.derivative P * PowerSeries.invOfUnit P 1
 
 private lemma logDerivSeries_mul (P Q : PowerSeries ℤ)
     (hP : PowerSeries.constantCoeff P = 1) (hQ : PowerSeries.constantCoeff Q = 1) :
@@ -3932,12 +3932,12 @@ private lemma logDerivSeries_mul (P Q : PowerSeries ℤ)
   unfold logDerivSeries
   rw [Derivation.leibniz, smul_eq_mul, smul_eq_mul, hinv]
   calc
-    PowerSeries.X * (P * PowerSeries.derivative ℤ Q + Q * PowerSeries.derivative ℤ P) *
+    PowerSeries.X * (P * PowerSeries.derivative Q + Q * PowerSeries.derivative P) *
         (PowerSeries.invOfUnit P 1 * PowerSeries.invOfUnit Q 1)
         = (Q * PowerSeries.invOfUnit Q 1) *
-            (PowerSeries.X * PowerSeries.derivative ℤ P * PowerSeries.invOfUnit P 1) +
+            (PowerSeries.X * PowerSeries.derivative P * PowerSeries.invOfUnit P 1) +
           (P * PowerSeries.invOfUnit P 1) *
-            (PowerSeries.X * PowerSeries.derivative ℤ Q * PowerSeries.invOfUnit Q 1) := by ring
+            (PowerSeries.X * PowerSeries.derivative Q * PowerSeries.invOfUnit Q 1) := by ring
     _ = _ := by rw [huQ, huP, one_mul, one_mul]
 
 private lemma logDerivSeries_prod (s : Finset ℕ) (f : ℕ → PowerSeries ℤ)
@@ -3967,8 +3967,8 @@ private lemma logDerivSeries_pow (P : PowerSeries ℤ) (hP : PowerSeries.constan
 private lemma logDerivSeries_congr_mod {M : ℤ} {P Q : PowerSeries ℤ}
     (hP : PowerSeries.constantCoeff P = 1) (hQ : PowerSeries.constantCoeff Q = 1)
     (h : SeriesModEq M P Q) : SeriesModEq M (logDerivSeries P) (logDerivSeries Q) := by
-  have hderiv : SeriesModEq M (PowerSeries.X * PowerSeries.derivative ℤ P)
-      (PowerSeries.X * PowerSeries.derivative ℤ Q) := by
+  have hderiv : SeriesModEq M (PowerSeries.X * PowerSeries.derivative P)
+      (PowerSeries.X * PowerSeries.derivative Q) := by
     intro d
     cases d with
     | zero => simp [PowerSeries.coeff_zero_X_mul]
@@ -3994,8 +3994,8 @@ private lemma logDerivSeries_congr_trunc {P Q : PowerSeries ℤ} {N : ℕ}
   rw [PowerSeries.coeff_mul, PowerSeries.coeff_mul]
   refine Finset.sum_congr rfl fun p hp => ?_
   replace hp := Finset.HasAntidiagonal.mem_antidiagonal.mp hp
-  have h1 : PowerSeries.coeff p.1 (PowerSeries.X * PowerSeries.derivative ℤ P) =
-      PowerSeries.coeff p.1 (PowerSeries.X * PowerSeries.derivative ℤ Q) := by
+  have h1 : PowerSeries.coeff p.1 (PowerSeries.X * PowerSeries.derivative P) =
+      PowerSeries.coeff p.1 (PowerSeries.X * PowerSeries.derivative Q) := by
     cases h1p : p.1 with
     | zero => simp
     | succ k =>
@@ -4032,7 +4032,7 @@ private lemma logDerivSeries_one_sub_X_pow (k : ℕ) (hk : 1 ≤ k) (n : ℕ) (h
         by_cases hkd : k ∣ d <;> simp [hkd, hiff]
       · have hnd : ¬(k ∣ d) := fun h => hle (Nat.le_of_dvd (Nat.pos_of_ne_zero hd0) h)
         simp [hle, hnd]
-  have hder : PowerSeries.X * PowerSeries.derivative ℤ (1 - (PowerSeries.X : PowerSeries ℤ) ^ k) =
+  have hder : PowerSeries.X * PowerSeries.derivative (1 - (PowerSeries.X : PowerSeries ℤ) ^ k) =
       PowerSeries.C (-(k : ℤ)) * PowerSeries.X ^ k := by
     ext d
     rw [PowerSeries.coeff_C_mul, PowerSeries.coeff_X_pow]
@@ -4219,16 +4219,16 @@ private lemma logDeriv_one_add_two_mod_four (S : PowerSeries ℤ)
       rw [show PowerSeries.C (2 : ℤ) = 2 by simp]; ring
     rw [← map_sub, halg, PowerSeries.coeff_C_mul]
     exact dvd_mul_right 2 _
-  have hder : PowerSeries.X * PowerSeries.derivative ℤ (1 + 2 * S) =
-      2 * (PowerSeries.X * PowerSeries.derivative ℤ S) := by
+  have hder : PowerSeries.X * PowerSeries.derivative (1 + 2 * S) =
+      2 * (PowerSeries.X * PowerSeries.derivative S) := by
     rw [map_add, PowerSeries.derivative_one, zero_add, two_mul S, map_add]
     ring
   have hmod : SeriesModEq 4 (logDerivSeries (1 + 2 * S))
-      (2 * (PowerSeries.X * PowerSeries.derivative ℤ S)) := by
+      (2 * (PowerSeries.X * PowerSeries.derivative S)) := by
     unfold logDerivSeries
     rw [hder, mul_assoc]
     simpa [mul_one] using seriesModEq_const_mul 2
-      (seriesModEq_mul (seriesModEq_refl 2 (PowerSeries.X * PowerSeries.derivative ℤ S)) hinv)
+      (seriesModEq_mul (seriesModEq_refl 2 (PowerSeries.X * PowerSeries.derivative S)) hinv)
   refine (hmod n).trans (modEq_of_eq ?_)
   cases n with
   | zero => omega
@@ -4515,7 +4515,7 @@ private noncomputable def formalLogSeriesQ (B : PowerSeries ℚ) : PowerSeries �
 
 private lemma derivative_formalLogSeriesQ (B : PowerSeries ℚ)
     (hB : PowerSeries.constantCoeff B = 1) :
-    PowerSeries.derivative ℚ (formalLogSeriesQ B) = PowerSeries.derivative ℚ B * B⁻¹ := by
+    PowerSeries.derivative (formalLogSeriesQ B) = PowerSeries.derivative B * B⁻¹ := by
   let U : PowerSeries ℚ := B - 1
   have hU0 : PowerSeries.constantCoeff U = 0 := by simp [U, hB]
   have hBnz : PowerSeries.constantCoeff B ≠ 0 := by simp [hB]
@@ -4536,18 +4536,18 @@ private lemma derivative_formalLogSeriesQ (B : PowerSeries ℚ)
     if_neg (Nat.succ_ne_zero d), Finset.sum_mul]
   have hterm : ∀ k ∈ Finset.Icc 1 (d + 1),
       (-1 : ℚ) ^ (k - 1) / (k : ℚ) * PowerSeries.coeff (d + 1) (U ^ k) * ((d : ℚ) + 1) =
-        (-1 : ℚ) ^ (k - 1) * PowerSeries.coeff d (PowerSeries.derivative ℚ B * U ^ (k - 1)) := by
+        (-1 : ℚ) ^ (k - 1) * PowerSeries.coeff d (PowerSeries.derivative B * U ^ (k - 1)) := by
     intro k hk
     have hk1 : 1 ≤ k := (Finset.mem_Icc.mp hk).1
     have hknz : (k : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
-    have hdU : PowerSeries.derivative ℚ U = PowerSeries.derivative ℚ B := by
+    have hdU : PowerSeries.derivative U = PowerSeries.derivative B := by
       simp [U, map_sub]
     have hdpow : PowerSeries.coeff (d + 1) (U ^ k) * ((d : ℚ) + 1) =
-        (k : ℚ) * PowerSeries.coeff d (U ^ (k - 1) * PowerSeries.derivative ℚ B) := by
+        (k : ℚ) * PowerSeries.coeff d (U ^ (k - 1) * PowerSeries.derivative B) := by
       have hc := PowerSeries.coeff_derivative (U ^ k) d
       rw [PowerSeries.derivative_pow, hdU,
-        show (k : PowerSeries ℚ) * U ^ (k - 1) * PowerSeries.derivative ℚ B =
-          PowerSeries.C (k : ℚ) * (U ^ (k - 1) * PowerSeries.derivative ℚ B) by
+        show (k : PowerSeries ℚ) * U ^ (k - 1) * PowerSeries.derivative B =
+          PowerSeries.C (k : ℚ) * (U ^ (k - 1) * PowerSeries.derivative B) by
           rw [map_natCast, mul_assoc],
         PowerSeries.coeff_C_mul] at hc
       exact hc.symm
@@ -4555,9 +4555,9 @@ private lemma derivative_formalLogSeriesQ (B : PowerSeries ℚ)
     field_simp
   rw [Finset.sum_congr rfl hterm]
   have hreindex : (∑ k ∈ Finset.Icc 1 (d + 1),
-      (-1 : ℚ) ^ (k - 1) * PowerSeries.coeff d (PowerSeries.derivative ℚ B * U ^ (k - 1))) =
+      (-1 : ℚ) ^ (k - 1) * PowerSeries.coeff d (PowerSeries.derivative B * U ^ (k - 1))) =
       ∑ j ∈ Finset.range (d + 1),
-        (-1 : ℚ) ^ j * PowerSeries.coeff d (PowerSeries.derivative ℚ B * U ^ j) :=
+        (-1 : ℚ) ^ j * PowerSeries.coeff d (PowerSeries.derivative B * U ^ j) :=
     Finset.sum_bij (fun k _ => k - 1)
       (fun k hk => by simp at hk ⊢; omega)
       (fun a ha b hb h => by simp at ha hb; omega)
@@ -4567,18 +4567,18 @@ private lemma derivative_formalLogSeriesQ (B : PowerSeries ℚ)
   symm
   calc
     (∑ i ∈ Finset.range (d + 1),
-        PowerSeries.coeff i (PowerSeries.derivative ℚ B) * PowerSeries.coeff (d - i) B⁻¹)
+        PowerSeries.coeff i (PowerSeries.derivative B) * PowerSeries.coeff (d - i) B⁻¹)
         = ∑ i ∈ Finset.range (d + 1), ∑ j ∈ Finset.range (d + 1),
             (-1 : ℚ) ^ j *
-              (PowerSeries.coeff i (PowerSeries.derivative ℚ B) *
+              (PowerSeries.coeff i (PowerSeries.derivative B) *
                 PowerSeries.coeff (d - i) (U ^ j)) := by
           refine Finset.sum_congr rfl fun i _ => ?_
           rw [hBinv (d - i), Finset.mul_sum]
           have hext : (∑ j ∈ Finset.range (d - i + 1),
-              PowerSeries.coeff i (PowerSeries.derivative ℚ B) *
+              PowerSeries.coeff i (PowerSeries.derivative B) *
                 ((-1 : ℚ) ^ j * PowerSeries.coeff (d - i) (U ^ j))) =
               ∑ j ∈ Finset.range (d + 1),
-                PowerSeries.coeff i (PowerSeries.derivative ℚ B) *
+                PowerSeries.coeff i (PowerSeries.derivative B) *
                   ((-1 : ℚ) ^ j * PowerSeries.coeff (d - i) (U ^ j)) := by
             refine Finset.sum_subset (Finset.range_mono (by omega)) fun j _ hj => ?_
             simp only [Finset.mem_range, not_lt] at hj
@@ -4605,8 +4605,8 @@ private lemma formalLogCoeff_eq_logDerivCoeff (A : PowerSeries ℤ)
       have hfl : formalLogCoeff A (m + 1) =
           ∑ k ∈ Finset.Icc 1 (m + 1),
             (-1 : ℚ) ^ (k - 1) / (k : ℚ) * PowerSeries.coeff (m + 1) ((B - 1) ^ k) := rfl
-      have hder_map : PowerSeries.derivative ℚ B =
-          PowerSeries.map (Int.castRingHom ℚ) (PowerSeries.derivative ℤ A) := by
+      have hder_map : PowerSeries.derivative B =
+          PowerSeries.map (Int.castRingHom ℚ) (PowerSeries.derivative A) := by
         ext j
         simp [B, PowerSeries.coeff_derivative]
       rw [← hfl, mul_comm, hder_map, inv_map_int_of_one A hA, ← map_mul] at hd
@@ -4620,17 +4620,17 @@ private lemma formalExpQ_constantCoeff (L : PowerSeries ℚ) :
   simp [formalExpQ]
 
 private lemma derivative_formalExpQ (L : PowerSeries ℚ) (hL : PowerSeries.constantCoeff L = 0) :
-    PowerSeries.derivative ℚ (formalExpQ L) = formalExpQ L * PowerSeries.derivative ℚ L := by
+    PowerSeries.derivative (formalExpQ L) = formalExpQ L * PowerSeries.derivative L := by
   ext d
   rw [PowerSeries.coeff_derivative, formalExpQ, PowerSeries.coeff_mk,
     Finset.sum_range_succ', pow_zero, PowerSeries.coeff_one, if_neg (Nat.succ_ne_zero d),
     mul_zero, add_zero, Finset.sum_mul]
   have hterm : ∀ k ∈ Finset.range (d + 1),
       1 / ((k + 1).factorial : ℚ) * PowerSeries.coeff (d + 1) (L ^ (k + 1)) * ((d : ℚ) + 1) =
-        1 / (k.factorial : ℚ) * PowerSeries.coeff d (L ^ k * PowerSeries.derivative ℚ L) := by
+        1 / (k.factorial : ℚ) * PowerSeries.coeff d (L ^ k * PowerSeries.derivative L) := by
     intro k _
     have h1 : PowerSeries.coeff (d + 1) (L ^ (k + 1)) * ((d : ℚ) + 1) =
-        ((k + 1 : ℕ) : ℚ) * PowerSeries.coeff d (L ^ k * PowerSeries.derivative ℚ L) := by
+        ((k + 1 : ℕ) : ℚ) * PowerSeries.coeff d (L ^ k * PowerSeries.derivative L) := by
       have hc := PowerSeries.coeff_derivative (L ^ (k + 1)) d
       rw [PowerSeries.derivative_pow, Nat.add_sub_cancel, mul_assoc,
         show ((k + 1 : ℕ) : PowerSeries ℚ) = PowerSeries.C ((k + 1 : ℕ) : ℚ) by simp,
@@ -4647,19 +4647,19 @@ private lemma derivative_formalExpQ (L : PowerSeries ℚ) (hL : PowerSeries.cons
   symm
   calc
     (∑ i ∈ Finset.range (d + 1),
-        PowerSeries.coeff i (formalExpQ L) * PowerSeries.coeff (d - i) (PowerSeries.derivative ℚ L))
+        PowerSeries.coeff i (formalExpQ L) * PowerSeries.coeff (d - i) (PowerSeries.derivative L))
         = ∑ i ∈ Finset.range (d + 1), ∑ k ∈ Finset.range (d + 1),
             1 / (k.factorial : ℚ) *
               (PowerSeries.coeff i (L ^ k) *
-                PowerSeries.coeff (d - i) (PowerSeries.derivative ℚ L)) := by
+                PowerSeries.coeff (d - i) (PowerSeries.derivative L)) := by
           refine Finset.sum_congr rfl fun i hi => ?_
           rw [formalExpQ, PowerSeries.coeff_mk, Finset.sum_mul]
           have hext : (∑ k ∈ Finset.range (i + 1),
               1 / (k.factorial : ℚ) * PowerSeries.coeff i (L ^ k) *
-                PowerSeries.coeff (d - i) (PowerSeries.derivative ℚ L)) =
+                PowerSeries.coeff (d - i) (PowerSeries.derivative L)) =
               ∑ k ∈ Finset.range (d + 1),
                 1 / (k.factorial : ℚ) * PowerSeries.coeff i (L ^ k) *
-                  PowerSeries.coeff (d - i) (PowerSeries.derivative ℚ L) := by
+                  PowerSeries.coeff (d - i) (PowerSeries.derivative L) := by
             refine Finset.sum_subset (Finset.range_mono (by simp at hi; omega)) fun k _ hk => ?_
             simp only [Finset.mem_range, not_lt] at hk
             rw [coeff_pow_eq_zero_of_constantCoeff_zero hL hk, mul_zero, zero_mul]
@@ -4693,9 +4693,9 @@ private lemma formalExpQ_formalLogSeriesQ (B : PowerSeries ℚ)
         derivative_formalLogSeriesQ B hB, PowerSeries.derivative_one]
       have hmul : B * B⁻¹ = 1 := PowerSeries.mul_inv_cancel B (by simp [hB])
       calc
-        formalExpQ (-L) * PowerSeries.derivative ℚ B +
-            B * (formalExpQ (-L) * -(PowerSeries.derivative ℚ B * B⁻¹))
-            = formalExpQ (-L) * PowerSeries.derivative ℚ B * (1 - B * B⁻¹) := by ring
+        formalExpQ (-L) * PowerSeries.derivative B +
+            B * (formalExpQ (-L) * -(PowerSeries.derivative B * B⁻¹))
+            = formalExpQ (-L) * PowerSeries.derivative B * (1 - B * B⁻¹) := by ring
         _ = 0 := by rw [hmul, sub_self, mul_zero]
     · simp [hB, formalExpQ_constantCoeff]
   calc
@@ -4712,9 +4712,9 @@ private lemma formalLogSeriesQ_formalExpQ (L : PowerSeries ℚ)
     have hmul : formalExpQ L * (formalExpQ L)⁻¹ = 1 :=
       PowerSeries.mul_inv_cancel _ (by simp [hE0])
     calc
-      formalExpQ L * PowerSeries.derivative ℚ L * (formalExpQ L)⁻¹
-          = (formalExpQ L * (formalExpQ L)⁻¹) * PowerSeries.derivative ℚ L := by ring
-      _ = PowerSeries.derivative ℚ L := by rw [hmul, one_mul]
+      formalExpQ L * PowerSeries.derivative L * (formalExpQ L)⁻¹
+          = (formalExpQ L * (formalExpQ L)⁻¹) * PowerSeries.derivative L := by ring
+      _ = PowerSeries.derivative L := by rw [hmul, one_mul]
   · rw [← PowerSeries.coeff_zero_eq_constantCoeff]
     simp [formalLogSeriesQ, hL]
 
@@ -5160,7 +5160,7 @@ theorem initial_terms_a363574_and_a363568 (A : PowerSeries ℤ) (hA : SatisfiesT
     simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add, ha0, ha1, ha2, hW0, hW1,
       PowerSeries.coeff_one, OfNat.ofNat_ne_zero, ↓reduceIte] at hc
     linarith
-  have hxd : ∀ k : ℕ, PowerSeries.coeff k (PowerSeries.X * PowerSeries.derivative ℤ A) =
+  have hxd : ∀ k : ℕ, PowerSeries.coeff k (PowerSeries.X * PowerSeries.derivative A) =
       (k : ℤ) * PowerSeries.coeff k A := by
     intro k
     cases k with
@@ -5169,15 +5169,15 @@ theorem initial_terms_a363574_and_a363568 (A : PowerSeries ℤ) (hA : SatisfiesT
         rw [PowerSeries.coeff_succ_X_mul, PowerSeries.coeff_derivative]
         push_cast; ring
   have hL1 : logDerivCoeff A 1 = 2 := by
-    change PowerSeries.coeff 1 (PowerSeries.X * PowerSeries.derivative ℤ A * W) = 2
+    change PowerSeries.coeff 1 (PowerSeries.X * PowerSeries.derivative A * W) = 2
     rw [PowerSeries.coeff_mul, Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk]
     simp [Finset.sum_range_succ, hxd, ha1, hW0]
   have hL2 : logDerivCoeff A 2 = 18 := by
-    change PowerSeries.coeff 2 (PowerSeries.X * PowerSeries.derivative ℤ A * W) = 18
+    change PowerSeries.coeff 2 (PowerSeries.X * PowerSeries.derivative A * W) = 18
     rw [PowerSeries.coeff_mul, Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk]
     simp [Finset.sum_range_succ, hxd, ha1, ha2, hW0, hW1]
   have hL3 : logDerivCoeff A 3 = 152 := by
-    change PowerSeries.coeff 3 (PowerSeries.X * PowerSeries.derivative ℤ A * W) = 152
+    change PowerSeries.coeff 3 (PowerSeries.X * PowerSeries.derivative A * W) = 152
     rw [PowerSeries.coeff_mul, Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk]
     simp [Finset.sum_range_succ, hxd, ha1, ha2, ha3, hW0, hW1, hW2]
   exact ⟨ha0, ha1, ha2, ha3, hL1, hL2, hL3⟩
